@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_member_company" model="ir.rule">
+        <field name="name">Team member: multi-company</field>
+        <field name="model_id" ref="model_jurnal_member"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_job_company" model="ir.rule">
+        <field name="name">Job: multi-company</field>
+        <field name="model_id" ref="model_jurnal_job"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_galley_company" model="ir.rule">
+        <field name="name">Proof: multi-company</field>
+        <field name="model_id" ref="model_jurnal_galley"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mark_company" model="ir.rule">
+        <field name="name">Correction: multi-company</field>
+        <field name="model_id" ref="model_jurnal_mark"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_check_company" model="ir.rule">
+        <field name="name">Check: multi-company</field>
+        <field name="model_id" ref="model_jurnal_check"/>
+        <field name="domain_force">[('galley_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

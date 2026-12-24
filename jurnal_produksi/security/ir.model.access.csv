@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_member_user,member user,model_jurnal_member,jurnal_base.group_jurnal_user,1,0,0,0
+access_member_manager,member manager,model_jurnal_member,jurnal_base.group_jurnal_manager,1,1,1,1
+access_job_user,job user,model_jurnal_job,jurnal_base.group_jurnal_user,1,1,0,0
+access_job_manager,job manager,model_jurnal_job,jurnal_base.group_jurnal_manager,1,1,0,0
+access_galley_user,galley user,model_jurnal_galley,jurnal_base.group_jurnal_user,1,1,1,1
+access_check_user,check user,model_jurnal_check,jurnal_base.group_jurnal_user,1,0,0,0
+access_check_template_user,check template user,model_jurnal_check_template,jurnal_base.group_jurnal_user,1,0,0,0
+access_check_template_manager,check template manager,model_jurnal_check_template,jurnal_base.group_jurnal_manager,1,1,1,1
+access_mark_user,mark user,model_jurnal_mark,jurnal_base.group_jurnal_user,1,1,0,0

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_galley_view_list" model="ir.ui.view">
+        <field name="model">jurnal.galley</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="article_id"/>
+                <field name="version"/>
+                <field name="page_count"/>
+                <field name="check_state" widget="badge" decoration-success="check_state == 'pass'" decoration-danger="check_state == 'fail'" decoration-info="check_state == 'todo'"/>
+                <field name="sent_on"/>
+                <field name="answer_due" widget="remaining_days" invisible="state != 'sent'"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'sent'" decoration-danger="state == 'corrections'" decoration-success="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+    <!-- Formulir kecil di jendela unggah. Begitu disimpan, berkas langsung diperiksa -->
+    <record id="jurnal_galley_view_form_upload" model="ir.ui.view">
+        <field name="model">jurnal.galley</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="article_id" readonly="1" force_save="1"/>
+                    <field name="pdf" filename="pdf_name" options="{'accepted_file_extensions': '.pdf'}"/>
+                    <field name="pdf_name" invisible="1"/>
+                    <field name="latex_log" filename="latex_log_name" options="{'accepted_file_extensions': '.log'}"/>
+                    <field name="latex_log_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Upload and Check" special="save" class="btn-primary"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="jurnal_galley_view_form" model="ir.ui.view">
+        <field name="model">jurnal.galley</field>
+        <field name="arch" type="xml">
+            <form create="0" class="o_jurnal_galley_form">
+                <header>
+                    <button name="action_send" type="object" string="Send to Author" class="btn-primary" invisible="state != 'draft' or check_state != 'pass'"/>
+                    <button name="action_check_all" type="object" string="All Checked" invisible="state != 'draft' or check_state != 'todo'"/>
+                    <button name="action_run_checks" type="object" string="Check Again" invisible="state != 'draft'"/>
+                    <button name="action_preview_portal" type="object" string="Open as Author" invisible="state == 'draft'"/>
+                    <button name="action_approve_for_author" type="object" string="Approve for Author" invisible="state != 'sent'" groups="jurnal_base.group_jurnal_manager" confirm="Only do this when the author approved in another way, such as by phone."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name"/></h1>
+                        <field name="article_id" readonly="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="page_count"/>
+                            <field name="check_state" widget="badge" decoration-success="check_state == 'pass'" decoration-danger="check_state == 'fail'" decoration-info="check_state == 'todo'"/>
+                        </group>
+                        <group>
+                            <field name="sent_on" invisible="not sent_on"/>
+                            <field name="answer_due" invisible="state != 'sent'"/>
+                            <field name="answered_on" invisible="not answered_on"/>
+                            <field name="answered_by_id" invisible="not answered_by_id"/>
+                            <field name="answer_note" invisible="not answer_note"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Proof" name="pdf">
+                            <field name="pdf_name" invisible="1"/>
+                            <field name="pdf" widget="jurnal_proof" readonly="1"/>
+                        </page>
+                        <page string="Checks" name="checks">
+                            <field name="check_ids" readonly="1">
+                                <list create="0" delete="0" no_open="1">
+                                    <field name="is_manual" column_invisible="True"/>
+                                    <field name="result" widget="badge" width="130px" decoration-success="result == 'pass'" decoration-danger="result == 'fail'" decoration-warning="result == 'warning'" decoration-info="result == 'todo'"/>
+                                    <field name="name"/>
+                                    <field name="detail"/>
+                                    <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                                    <button name="action_pass" type="object" string="Checked" icon="fa-check" invisible="not is_manual or result == 'pass'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Corrections" name="marks" invisible="not mark_ids">
+                            <field name="mark_ids">
+                                <list editable="bottom" create="0" delete="0" decoration-muted="state != 'open'">
+                                    <field name="page"/>
+                                    <field name="body" readonly="1"/>
+                                    <field name="partner_id" optional="hide"/>
+                                    <field name="state"/>
+                                    <field name="answer"/>
+                                    <button name="action_fixed" type="object" string="Fixed" icon="fa-check" invisible="state != 'open'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="jurnal_galley_view_search" model="ir.ui.view">
+        <field name="model">jurnal.galley</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="article_id"/>
+                <field name="partner_id"/>
+                <filter string="With Author" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Corrections" name="corrections" domain="[('state', '=', 'corrections')]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_jurnal_galley" model="ir.actions.act_window">
+        <field name="name">Proofs</field>
+        <field name="res_model">jurnal.galley</field>
+        <field name="path">journal-proofs</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_sent': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No proof is with an author</p><p>Upload a PDF from an article that is in layout.</p></field>
+    </record>
+</odoo>

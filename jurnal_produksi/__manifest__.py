@@ -1,0 +1,25 @@
+{
+    "name": "Journal Production",
+    "version": "19.0.1.0.0",
+    "category": "Services/Publishing",
+    "summary": "Production jobs, proofs with automatic checks, flatplan and team timeline",
+    "author": "Muhamad Ivan Fadilah",
+    "website": "https://github.com/muhamadivan1/odoo-penerbitan-jurnal",
+    "license": "LGPL-3",
+    "depends": ["jurnal_base", "portal", "resource"],
+    "data": [
+        "security/jurnal_rules.xml",
+        "security/ir.model.access.csv",
+        "data/jurnal_check_template_data.xml",
+        "data/mail_template_data.xml",
+        "data/ir_cron_data.xml",
+        "views/jurnal_job_views.xml",
+        "views/jurnal_galley_views.xml",
+        "views/jurnal_member_views.xml",
+        "views/jurnal_article_views.xml",
+        "views/jurnal_menus.xml",
+    ],
+    "assets": {
+        "web.assets_backend": ["jurnal_produksi/static/src/**/*"],
+    },
+}

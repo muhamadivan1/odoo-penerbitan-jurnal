@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_proof" model="mail.template">
+        <field name="name">Journal: proof for the author</field>
+        <field name="model_id" ref="model_jurnal_galley"/>
+        <field name="subject">Please check the proof of {{ object.article_id.code }}</field>
+        <field name="email_from">{{ (object.journal_id.editor_id.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent when a proof goes to the corresponding author</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>Your article <strong t-out="object.article_id.name or ''"/> has been laid out for <t t-out="object.article_id.issue_id.name or object.journal_id.name or ''"/>. Before it is published, please read it once more: names, affiliations, tables, equations and references.</p>
+    <p style="margin: 24px 0;"><a t-att-href="object.get_base_url() + object.get_portal_url()" style="background-color: #2c4a9e; color: #ffffff; padding: 10px 18px; text-decoration: none; border-radius: 4px;">Open the proof</a></p>
+    <p>Click on the page where something should change and write what is wrong. No account is needed. We hope to hear from you by <strong t-out="format_date(object.answer_due) or ''"/>.</p>
+    <p t-out="object.journal_id.editor_id.name or object.company_id.name or ''"/>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_proof_reminder" model="mail.template">
+        <field name="name">Journal: reminder about a proof</field>
+        <field name="model_id" ref="model_jurnal_galley"/>
+        <field name="subject">Your proof of {{ object.article_id.code }} is waiting</field>
+        <field name="email_from">{{ (object.journal_id.editor_id.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Sent once, on the day the answer is due</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>We have not received your answer on the proof of <strong t-out="object.article_id.name or ''"/> yet. Today is the planned day, because the issue is being put together. If you need more time, just reply to this email.</p>
+    <p style="margin: 24px 0;"><a t-att-href="object.get_base_url() + object.get_portal_url()" style="background-color: #2c4a9e; color: #ffffff; padding: 10px 18px; text-decoration: none; border-radius: 4px;">Open the proof</a></p>
+    <p t-out="object.journal_id.editor_id.name or object.company_id.name or ''"/>
+</div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,1339 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_article.py:0
+msgid "%(article)s is assigned to %(user)s."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid ""
+"%(count)s lines are too wide, the worst by %(width)s pt at line %(line)s"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.js:0
+msgid "%(job)s: %(user)s, until %(date)s"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_job.py:0
+msgid "%(user)s does not do %(kind)s."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "%(width)s x %(height)s mm"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_article.py:0
+msgid "%s has no next step here."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.js:0
+msgid "%s pages"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,body_html:jurnal_produksi.mail_template_proof_reminder
+msgid ""
+"<div>\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>We have not received your answer on the proof of <strong t-out=\"object.article_id.name or ''\"/> yet. Today is the planned day, because the issue is being put together. If you need more time, just reply to this email.</p>\n"
+"    <p style=\"margin: 24px 0;\"><a t-att-href=\"object.get_base_url() + object.get_portal_url()\" style=\"background-color: #2c4a9e; color: #ffffff; padding: 10px 18px; text-decoration: none; border-radius: 4px;\">Open the proof</a></p>\n"
+"    <p t-out=\"object.journal_id.editor_id.name or object.company_id.name or ''\"/>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,body_html:jurnal_produksi.mail_template_proof
+msgid ""
+"<div>\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>Your article <strong t-out=\"object.article_id.name or ''\"/> has been laid out for <t t-out=\"object.article_id.issue_id.name or object.journal_id.name or ''\"/>. Before it is published, please read it once more: names, affiliations, tables, equations and references.</p>\n"
+"    <p style=\"margin: 24px 0;\"><a t-att-href=\"object.get_base_url() + object.get_portal_url()\" style=\"background-color: #2c4a9e; color: #ffffff; padding: 10px 18px; text-decoration: none; border-radius: 4px;\">Open the proof</a></p>\n"
+"    <p>Click on the page where something should change and write what is wrong. No account is needed. We hope to hear from you by <strong t-out=\"format_date(object.answer_due) or ''\"/>.</p>\n"
+"    <p t-out=\"object.journal_id.editor_id.name or object.company_id.name or ''\"/>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_kanban
+msgid ""
+"<span class=\"badge text-bg-warning\" invisible=\"stage != 'proof' or "
+"galley_state != 'sent'\">With author</span>"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_job.py:0
+msgid "A job is finished by moving its article to the next stage."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "A new proof always starts as a draft."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "A proof can only be uploaded while the article is in layout."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+msgid "Accepted"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check_template__active
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__active
+msgid "Active"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+msgid "Add %s blank pages to fill the last sheet"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "All Checked"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__answer
+msgid "Answer"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__answer_due
+msgid "Answer Due"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__answer_note
+msgid "Answer Note"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__answered_by_id
+msgid "Answered By"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__answered_on
+msgid "Answered On"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Approve for Author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Approved on behalf of the author."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_article
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__article_id
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__article_id
+msgid "Article"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__assigned_id
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__user_id
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_search
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Assigned To"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_search
+msgid "Assigned to Me"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__partner_id
+msgid "Author"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+msgid "Author Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:jurnal.check.template,name:jurnal_produksi.check_template_2
+msgid "Author names and affiliations match the final manuscript"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,help:jurnal_produksi.field_jurnal_issue__forecast_date
+msgid ""
+"Based on the current queue and the pages each person finishes in a day."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Blank"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Check Again"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__check_state
+msgid "Check Result"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+msgid "Check and Send Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Checked"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__user_id
+msgid "Checked By"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__check_ids
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Checks"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__checksum
+msgid "Checksum"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_member.py:0
+msgid "Choose at least one kind of work."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Citations and references"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__color
+msgid "Color"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__company_id
+msgid "Company"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.js:0
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__does_copyedit
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__kind__copyedit
+msgid "Copyediting"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+msgid "Copyediting Done"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__body
+msgid "Correction"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_mark
+msgid "Correction on a Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__mark_ids
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__state__corrections
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_search
+msgid "Corrections"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__open_job_id
+msgid "Current Job"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_journal__proof_days
+msgid "Days for the Author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__load_days
+msgid "Days of Work"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__date_deadline
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__date_deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.js:0
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_mark__state__declined
+msgid "Declined"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__detail
+msgid "Detail"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form_upload
+msgid "Discard"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__state__done
+msgid "Done"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__done_on
+msgid "Done On"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.xml:0
+msgid "Download the PDF"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__state__draft
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid ""
+"Drag a bar to another day or person. Pull its right edge to give more time."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Drag to move"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:jurnal.check.template,name:jurnal_produksi.check_template_4
+msgid "Equations are numbered in order and none is cut off"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_issue__forecast_date
+msgid "Expected Ready"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_check__result__fail
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__check_state__fail
+msgid "Failed"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+msgid "Fills whole sheets of 4 pages"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid ""
+"Finish these checks before sending the proof:\n"
+"%s"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Finished On"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.act_window,name:jurnal_produksi.action_jurnal_job_report
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_job_report
+msgid "Finished Work"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.js:0
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.xml:0
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_mark__state__fixed
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Fixed"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.client,name:jurnal_produksi.action_jurnal_flatplan
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_flatplan
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_issue_view_form
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_issue_view_kanban
+msgid "Flatplan"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Fonts embedded"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__galley_id
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__galley_id
+msgid "Galley"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__galley_count
+msgid "Galley Count"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__state__doing
+msgid "In Progress"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_issue__is_at_risk
+msgid "Is At Risk"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__is_late
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__is_late
+msgid "Is Late"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__is_manual
+msgid "Is Manual"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__issue_id
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Issue"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__job_ids
+msgid "Jobs"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.actions.act_window,help:jurnal_produksi.action_jurnal_job_mine
+msgid "Jobs appear here when an article reaches your stage."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "Jobs overlap"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_journal
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__journal_id
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__journal_id
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_search
+msgid "Journal"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_issue
+msgid "Journal Issue"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,name:jurnal_produksi.mail_template_proof
+msgid "Journal: proof for the author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.server,name:jurnal_produksi.cron_remind_authors_ir_actions_server
+msgid "Journal: remind authors about their proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,name:jurnal_produksi.mail_template_proof_reminder
+msgid "Journal: reminder about a proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check_template__journal_ids
+msgid "Journals"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__kind
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__latex_log
+msgid "LaTeX Log"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "LaTeX errors"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_search
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Late"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__current_galley_id
+msgid "Latest Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__latex_log_name
+msgid "Latex Log Name"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.js:0
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__does_layout
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__kind__layout
+msgid "Layout"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.act_window,name:jurnal_produksi.action_jurnal_check_template
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_check_template
+msgid "Layout Checklist"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_check_template
+msgid "Layout Checklist Item"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,help:jurnal_produksi.field_jurnal_check_template__journal_ids
+msgid "Leave empty to use it for every journal."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Lines inside the margin"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Mark at least one correction on the page, or write a note."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Move down"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Move up"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "My Jobs"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.act_window,name:jurnal_produksi.action_jurnal_job_mine
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_job
+msgid "My Work"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__name
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check_template__name
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__name
+msgid "Name"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_article.py:0
+msgid "New Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.actions.act_window,help:jurnal_produksi.action_jurnal_member
+msgid "New jobs go to the person with the shortest queue."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid ""
+"No articles in this issue yet. Choose the issue on an article to place it "
+"here."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "No issue to lay out yet"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "No one is in the production team yet. Add people under Configuration."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.actions.act_window,help:jurnal_produksi.action_jurnal_galley
+msgid "No proof is with an author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Not Assigned"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.js:0
+msgid "Not assigned"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.actions.act_window,help:jurnal_produksi.action_jurnal_job_mine
+msgid "Nothing on your desk"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "One week earlier"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "One week later"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Only a draft proof can be checked again."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Only a draft proof can be deleted."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid ""
+"Only do this when the author approved in another way, such as by phone."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Only the latest draft proof can be sent."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Only the managing editor can approve on behalf of the author."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_job.py:0
+msgid "Only the managing editor can change the planning."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.js:0
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_mark__state__open
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_search
+msgid "Open"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_form
+msgid "Open Article"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__open_mark_count
+msgid "Open Corrections"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Open Issues"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__open_mark_count
+msgid "Open Mark Count"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__open_pages
+msgid "Open Pages"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Open as Author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__pdf
+msgid "PDF"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__page
+msgid "Page"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_journal__trim_height
+msgid "Page Height (mm)"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_journal_view_form
+msgid "Page Size"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_journal__trim_width
+msgid "Page Width (mm)"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Page size"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.constraint,message:jurnal_produksi.constraint_jurnal_journal_trim_positive
+msgid "Page size and days must be greater than zero."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__page_count
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__pages
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_list
+msgid "Pages"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Pages %(pages)s are not %(size)s"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__pages_per_day
+msgid "Pages Per Day"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.constraint,message:jurnal_produksi.constraint_jurnal_member_pages_positive
+msgid "Pages per day must be at least 1."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_check__result__pass
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__check_state__pass
+msgid "Passed"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__pdf_name
+msgid "Pdf Name"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "Period"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+msgid "Plan an issue first, then place articles in it."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,subject:jurnal_produksi.mail_template_proof
+msgid "Please check the proof of {{ object.article_id.code }}"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__priority
+msgid "Priority"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_journal_view_form
+msgid "Production"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_job
+msgid "Production Job"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.act_window,name:jurnal_produksi.action_jurnal_member
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_member
+msgid "Production Team"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_member
+msgid "Production Team Member"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_galley
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model,name:jurnal_produksi.model_jurnal_check
+msgid "Proof Check"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__galley_state
+msgid "Proof Status"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Proof v%(version)s: %(count)s corrections."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Proof v%s approved."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.js:0
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__does_proof
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__kind__proof
+msgid "Proofreading"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_article.py:0
+#: model:ir.actions.act_window,name:jurnal_produksi.action_jurnal_galley
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_article__galley_ids
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_galley
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+msgid "Proofs"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+msgid "Published"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__company_id
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__company_id
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__company_id
+msgid "Publisher"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.js:0
+msgid "Ready"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:jurnal.check.template,name:jurnal_produksi.check_template_5
+msgid "References follow the style of the journal"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Reminder sent to the author."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Remove your corrections first, or send them to the layout editor."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__state__replaced
+msgid "Replaced"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_report
+msgid "Reporting"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__result
+msgid "Result"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__round
+msgid "Round"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:jurnal.check.template,name:jurnal_produksi.check_template_1
+msgid "Running header shows the right volume, number and pages"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form
+msgid "Send to Author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__sent_on
+msgid "Sent On"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,description:jurnal_produksi.mail_template_proof_reminder
+msgid "Sent once, on the day the answer is due"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,description:jurnal_produksi.mail_template_proof
+msgid "Sent when a proof goes to the corresponding author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check__sequence
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_check_template__sequence
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Set pdftitle in hyperref"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,help:jurnal_produksi.field_jurnal_mark__answer
+msgid "Shown to the author."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__date_start
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_form
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_kanban
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_list
+msgid "Start"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+msgid "Start Copyediting"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__state
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_job__state
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__state
+msgid "State"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_search
+msgid "Status"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:jurnal.check.template,name:jurnal_produksi.check_template_3
+msgid "Tables and figures are close to where they are mentioned"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.actions.client,name:jurnal_produksi.action_jurnal_timeline
+#: model:ir.ui.menu,name:jurnal_produksi.menu_jurnal_timeline
+msgid "Team Timeline"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_mark.py:0
+msgid "Tell the author why a correction is declined."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,help:jurnal_produksi.field_jurnal_galley__latex_log
+msgid ""
+"The .log file. Used to find undefined citations and lines that run into the "
+"margin."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "The PDF is larger than 30 MB. Compress the figures first."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_article.py:0
+msgid "The author has not approved the proof of %s yet."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_mark.py:0
+msgid "The correction is outside the page."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "The corresponding author has no email address."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.constraint,message:jurnal_produksi.constraint_jurnal_job_dates_in_order
+msgid "The deadline cannot be before the start."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.xml:0
+msgid "The preview could not be drawn."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "The status of a proof follows the workflow buttons."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_mark.py:0
+msgid "The words of the author cannot be changed."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid ""
+"This file cannot be read as a PDF. It may be damaged or protected by a "
+"password."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "This is the same file as version %s."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_job.py:0
+msgid "This job is already finished."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.constraint,message:jurnal_produksi.constraint_jurnal_member_user_unique
+msgid "This person is already in the team."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "This proof has already been answered or replaced."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.constraint,message:jurnal_produksi.constraint_jurnal_galley_version_unique
+msgid "This proof version already exists."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Title in PDF properties"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_check__result__todo
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__check_state__todo
+msgid "To Check"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_job__state__todo
+msgid "To Do"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "Today"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid "Undefined: %s"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+msgid "Upload New Version"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_form
+msgid "Upload Proof"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.actions.act_window,help:jurnal_produksi.action_jurnal_galley
+msgid "Upload a PDF from an article that is in layout."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_article.py:0
+msgid "Upload a new proof of %s before sending it to the author."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-python
+#: code:addons/jurnal_produksi/models/jurnal_galley.py:0
+msgid ""
+"Upload a new version instead of replacing the file. The author may have "
+"commented on this one."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_form_upload
+msgid "Upload and Check"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,help:jurnal_produksi.field_jurnal_member__pages_per_day
+msgid "Used to plan deadlines and to divide the work fairly."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_member__user_id
+msgid "User"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_galley__version
+msgid "Version"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_check__result__warning
+msgid "Warning"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.actions.act_window,help:jurnal_produksi.action_jurnal_member
+msgid "Who does what?"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields.selection,name:jurnal_produksi.selection__jurnal_galley__state__sent
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_galley_view_search
+msgid "With Author"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,help:jurnal_produksi.field_jurnal_journal__proof_days
+msgid "Working days the author gets to answer a proof."
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__partner_id
+msgid "Written By"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__x
+msgid "X"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:ir.model.fields,field_description:jurnal_produksi.field_jurnal_mark__y
+msgid "Y"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model:mail.template,subject:jurnal_produksi.mail_template_proof_reminder
+msgid "Your proof of {{ object.article_id.code }} is waiting"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_article_view_kanban
+msgid "corrections"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "days of work"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_journal_view_form
+msgid "mm"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/proof/proof_field.xml:0
+msgid "p."
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/flatplan/flatplan.xml:0
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_job_view_kanban
+msgid "pages"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "pages,"
+msgstr ""
+
+#. module: jurnal_produksi
+#. odoo-javascript
+#: code:addons/jurnal_produksi/static/src/timeline/timeline.xml:0
+msgid "weeks"
+msgstr ""
+
+#. module: jurnal_produksi
+#: model_terms:ir.ui.view,arch_db:jurnal_produksi.jurnal_journal_view_form
+msgid "x"
+msgstr ""

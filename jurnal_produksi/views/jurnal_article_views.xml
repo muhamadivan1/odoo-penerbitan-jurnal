@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_article_view_kanban" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_article_view_kanban"/>
+        <field name="arch" type="xml">
+            <field name="last_page" position="after">
+                <field name="is_late"/>
+                <field name="galley_state"/>
+            </field>
+            <div name="extra" position="inside">
+                <div class="d-flex flex-wrap gap-1 mt-1">
+                    <span class="badge text-bg-danger" invisible="not open_mark_count"><field name="open_mark_count"/> corrections</span>
+                    <span class="badge text-bg-warning" invisible="stage != 'proof' or galley_state != 'sent'">With author</span>
+                </div>
+            </div>
+            <div name="people" position="inside">
+                <field name="date_deadline" widget="remaining_days" invisible="not open_job_id" class="me-2 small"/>
+                <field name="assigned_id" widget="many2one_avatar_user"/>
+            </div>
+        </field>
+    </record>
+    <record id="jurnal_article_view_list" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_article_view_list"/>
+        <field name="arch" type="xml">
+            <field name="page_count" position="after">
+                <field name="assigned_id" widget="many2one_avatar_user"/>
+                <field name="date_deadline" widget="remaining_days"/>
+            </field>
+        </field>
+    </record>
+    <record id="jurnal_article_view_form" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_article_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_withdraw" position="before">
+                <button name="action_next_stage" type="object" string="Start Copyediting" class="btn-primary" invisible="stage != 'accepted'"/>
+                <button name="action_next_stage" type="object" string="Copyediting Done" class="btn-primary" invisible="stage != 'copyedit'"/>
+                <button name="action_upload_galley" type="object" string="Upload Proof" class="btn-primary" invisible="stage != 'layout' or galley_state == 'draft'"/>
+                <button name="action_check_galley" type="object" string="Check and Send Proof" class="btn-primary" invisible="stage != 'layout' or galley_state != 'draft'"/>
+                <button name="action_upload_galley" type="object" string="Upload New Version" invisible="stage != 'layout' or galley_state != 'draft'"/>
+            </button>
+            <div name="button_box" position="inside">
+                <button name="action_view_galleys" type="object" class="oe_stat_button" icon="fa-file-pdf-o" invisible="not galley_count">
+                    <field name="galley_count" widget="statinfo" string="Proofs"/>
+                </button>
+            </div>
+            <group name="placement" position="inside">
+                <field name="assigned_id" widget="many2one_avatar_user" invisible="not open_job_id"/>
+                <field name="date_deadline" widget="remaining_days" invisible="not open_job_id"/>
+                <field name="galley_state" invisible="not galley_count"/>
+            </group>
+            <page name="authors" position="after">
+                <page string="Production" name="production" invisible="not job_ids">
+                    <field name="job_ids" readonly="1">
+                        <list>
+                            <field name="kind"/>
+                            <field name="round"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date_start"/>
+                            <field name="date_deadline"/>
+                            <field name="done_on"/>
+                            <field name="state" widget="badge" decoration-info="state == 'todo'" decoration-warning="state == 'doing'" decoration-success="state == 'done'"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+            <field name="page_count" position="attributes"><attribute name="readonly">galley_count</attribute></field>
+        </field>
+    </record>
+    <record id="jurnal_article_view_search" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_article_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="open" position="before">
+                <filter string="Assigned to Me" name="mine" domain="[('assigned_id', '=', uid)]"/>
+                <filter string="Late" name="late" domain="[('open_job_id.is_late', '=', True)]"/>
+            </filter>
+            <filter name="group_issue" position="after">
+                <filter string="Assigned To" name="group_assigned" context="{'group_by': 'assigned_id'}"/>
+            </filter>
+        </field>
+    </record>
+    <record id="jurnal_issue_view_form" model="ir.ui.view">
+        <field name="model">jurnal.issue</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_issue_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_view_articles" position="before">
+                <button name="action_flatplan" type="object" class="oe_stat_button" icon="fa-th-large">
+                    <field name="page_total" widget="statinfo" string="Flatplan"/>
+                </button>
+            </button>
+            <field name="published_on" position="after">
+                <field name="is_at_risk" invisible="1"/>
+                <field name="forecast_date" invisible="not forecast_date" decoration-danger="is_at_risk" decoration-success="not is_at_risk"/>
+            </field>
+        </field>
+    </record>
+    <record id="jurnal_issue_view_kanban" model="ir.ui.view">
+        <field name="model">jurnal.issue</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_issue_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state'][@widget='badge']" position="replace">
+                <div class="d-flex flex-wrap align-items-center gap-1 mt-2">
+                    <field name="state" widget="badge" decoration-info="state == 'planned'" decoration-warning="state == 'production'" decoration-success="state == 'published'"/>
+                    <button name="action_flatplan" type="object" class="btn btn-sm btn-link ms-auto p-0 text-nowrap">Flatplan</button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="jurnal_journal_view_form" model="ir.ui.view">
+        <field name="model">jurnal.journal</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_journal_view_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Production" name="production">
+                    <group>
+                        <group>
+                            <label for="trim_width" string="Page Size"/>
+                            <div class="d-flex align-items-baseline gap-2"><field name="trim_width" class="oe_inline"/> x <field name="trim_height" class="oe_inline"/> mm</div>
+                        </group>
+                        <group><field name="proof_days"/></group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

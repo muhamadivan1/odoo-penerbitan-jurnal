@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="check_template_1" model="jurnal.check.template">
+        <field name="name">Running header shows the right volume, number and pages</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="check_template_2" model="jurnal.check.template">
+        <field name="name">Author names and affiliations match the final manuscript</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="check_template_3" model="jurnal.check.template">
+        <field name="name">Tables and figures are close to where they are mentioned</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="check_template_4" model="jurnal.check.template">
+        <field name="name">Equations are numbered in order and none is cut off</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="check_template_5" model="jurnal.check.template">
+        <field name="name">References follow the style of the journal</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

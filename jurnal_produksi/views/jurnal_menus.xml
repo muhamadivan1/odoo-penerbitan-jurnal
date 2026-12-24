@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_jurnal_job" parent="jurnal_base.menu_jurnal_root" action="action_jurnal_job_mine" sequence="5"/>
+    <menuitem id="menu_jurnal_flatplan" parent="jurnal_base.menu_jurnal_root" action="action_jurnal_flatplan" sequence="25"/>
+    <menuitem id="menu_jurnal_timeline" parent="jurnal_base.menu_jurnal_root" action="action_jurnal_timeline" sequence="30"/>
+    <menuitem id="menu_jurnal_galley" parent="jurnal_base.menu_jurnal_root" action="action_jurnal_galley" sequence="35"/>
+    <menuitem id="menu_jurnal_report" name="Reporting" parent="jurnal_base.menu_jurnal_root" sequence="80" groups="jurnal_base.group_jurnal_manager"/>
+    <menuitem id="menu_jurnal_job_report" parent="menu_jurnal_report" action="action_jurnal_job_report" sequence="10"/>
+    <menuitem id="menu_jurnal_member" parent="jurnal_base.menu_jurnal_config" action="action_jurnal_member" sequence="20"/>
+    <menuitem id="menu_jurnal_check_template" parent="jurnal_base.menu_jurnal_config" action="action_jurnal_check_template" sequence="30"/>
+</odoo>
