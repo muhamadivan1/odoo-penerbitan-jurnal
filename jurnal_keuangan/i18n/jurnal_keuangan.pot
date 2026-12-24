@@ -1,0 +1,415 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "%s has no fee to invoice."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.constraint,message:jurnal_keuangan.constraint_jurnal_article_discount_range
+msgid "A discount is between 0 and 100 percent."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.constraint,message:jurnal_keuangan.constraint_jurnal_fee_rate_amount_positive
+msgid "A rate cannot be negative."
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "Add an author to %s first."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__amount
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee_rate__amount
+msgid "Amount"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,help:jurnal_keuangan.field_jurnal_journal__apc_required
+msgid "An issue cannot be published while a fee is still unpaid."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_jurnal_article
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__article_id
+msgid "Article"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__move_id
+msgid "Bill"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__state__billed
+msgid "Billed"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,help:jurnal_keuangan.field_jurnal_journal__apc_amount
+msgid ""
+"Charged to the author after acceptance. Leave zero for a journal without "
+"fees."
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_fee.py:0
+msgid "Choose fees that are not billed yet."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__kind__copyedit
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee_rate__kind__copyedit
+msgid "Copyediting"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_fee_view_list
+msgid "Create Bills"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_article_view_list_apc
+msgid "Create Invoices"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__currency_id
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__currency_id
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee_rate__currency_id
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_journal__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__date
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_fee_view_search
+msgid "Date"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__apc_discount
+msgid "Discount (%)"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__apc_discount_reason
+msgid "Discount Reason"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_article_view_form
+msgid "Fee"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__apc_move_id
+msgid "Fee Invoice"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_article_view_search
+msgid "Fee Not Paid"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_journal__apc_product_id
+msgid "Fee Product"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_jurnal_fee_rate
+msgid "Fee Rate"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_journal__fee_rate_ids
+msgid "Fee Rates"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__apc_state
+msgid "Fee Status"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_jurnal_fee
+msgid "Fee for Journal Work"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__apc_total
+msgid "Fee to Pay"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_journal_view_form
+msgid "Fees"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.ui.menu,name:jurnal_keuangan.menu_jurnal_finance
+msgid "Finance"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_article_view_form
+msgid "Invoice Publication Fee"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_article__apc_state__invoiced
+msgid "Invoiced"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__job_id
+msgid "Job"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_jurnal_journal
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__journal_id
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee_rate__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_jurnal_issue
+msgid "Journal Issue"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__kind
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee_rate__kind
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_fee_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__kind__layout
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee_rate__kind__layout
+msgid "Layout"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_article__apc_state__free
+msgid "No Fee"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.actions.act_window,help:jurnal_keuangan.action_jurnal_fee
+msgid "No fees yet"
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "Only finance can create invoices."
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "Only the managing editor can change the publication fee."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_article__apc_state__paid
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_journal__apc_required
+msgid "Pay Before Publishing"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__partner_id
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_fee_view_search
+msgid "Payee"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__kind__review
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee_rate__kind__review
+msgid "Peer Review"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee_rate__unit__article
+msgid "Per Article"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee_rate__unit__page
+msgid "Per Page"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model,name:jurnal_keuangan.model_jurnal_job
+msgid "Production Job"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__kind__proof
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee_rate__kind__proof
+msgid "Proofreading"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__apc_amount
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_article_view_form
+msgid "Publication Fee"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_journal__apc_amount
+msgid "Publication Fee (APC)"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.actions.act_window,name:jurnal_keuangan.action_jurnal_apc
+#: model:ir.ui.menu,name:jurnal_keuangan.menu_jurnal_apc
+msgid "Publication Fees"
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "Publication fee %(journal)s, %(article)s"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__company_id
+msgid "Publisher"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__rate
+msgid "Rate"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,help:jurnal_keuangan.field_jurnal_journal__apc_product_id
+msgid "Sets the income account and taxes on the invoice."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee__state
+msgid "State"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.actions.act_window,name:jurnal_keuangan.action_jurnal_fee
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_article__fee_ids
+#: model:ir.ui.menu,name:jurnal_keuangan.menu_jurnal_fee
+msgid "Team Fees"
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "The fee is already invoiced. Cancel the invoice first."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.constraint,message:jurnal_keuangan.constraint_jurnal_journal_apc_positive
+msgid "The publication fee cannot be negative."
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_issue.py:0
+msgid ""
+"The publication fee of these articles is not paid yet:\n"
+"%s"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.constraint,message:jurnal_keuangan.constraint_jurnal_fee_quantity_positive
+msgid "The quantity must be greater than zero."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.constraint,message:jurnal_keuangan.constraint_jurnal_fee_rate_kind_unique
+msgid "There is already a rate for this kind of work."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.actions.act_window,help:jurnal_keuangan.action_jurnal_fee
+msgid "They appear when a job is finished. Add reviewers by hand."
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_fee.py:0
+msgid "This fee is already on a bill."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.constraint,message:jurnal_keuangan.constraint_jurnal_fee_job_unique
+msgid "This job already has a fee."
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_fee__state__open
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_fee_view_search
+msgid "To Bill"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields.selection,name:jurnal_keuangan.selection__jurnal_article__apc_state__open
+msgid "To Invoice"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_article_view_list_apc
+#: model_terms:ir.ui.view,arch_db:jurnal_keuangan.jurnal_fee_view_list
+msgid "Total"
+msgstr ""
+
+#. module: jurnal_keuangan
+#: model:ir.model.fields,field_description:jurnal_keuangan.field_jurnal_fee_rate__unit
+msgid "Unit"
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "Use the button to create the invoice."
+msgstr ""
+
+#. module: jurnal_keuangan
+#. odoo-python
+#: code:addons/jurnal_keuangan/models/jurnal_article.py:0
+msgid "Write why this article gets a discount."
+msgstr ""

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fee_user,fee user,model_jurnal_fee,jurnal_base.group_jurnal_user,1,0,0,0
+access_fee_manager,fee manager,model_jurnal_fee,jurnal_base.group_jurnal_manager,1,1,1,1
+access_fee_finance,fee finance,model_jurnal_fee,account.group_account_invoice,1,1,1,0
+access_fee_rate_manager,fee rate manager,model_jurnal_fee_rate,jurnal_base.group_jurnal_manager,1,1,1,1
+access_fee_rate_finance,fee rate finance,model_jurnal_fee_rate,account.group_account_invoice,1,0,0,0

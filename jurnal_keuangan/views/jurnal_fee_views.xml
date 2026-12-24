@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_fee_view_list" model="ir.ui.view">
+        <field name="model">jurnal.fee</field>
+        <field name="arch" type="xml">
+            <list editable="top" default_order="date desc">
+                <header><button name="action_create_bills" type="object" string="Create Bills" groups="account.group_account_invoice"/></header>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="date" readonly="state != 'open'"/>
+                <field name="partner_id" readonly="state != 'open'"/>
+                <field name="kind" readonly="state != 'open'"/>
+                <field name="article_id" readonly="state != 'open'" options="{'no_create': True}"/>
+                <field name="quantity" readonly="state != 'open'"/>
+                <field name="rate" readonly="state != 'open'" options="{'hide_trailing_zeros': true}"/>
+                <field name="amount" sum="Total" width="150px" options="{'hide_trailing_zeros': true}"/>
+                <field name="move_id" optional="show" groups="account.group_account_invoice"/>
+                <field name="state" widget="badge" decoration-warning="state == 'open'" decoration-info="state == 'billed'" decoration-success="state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+    <record id="jurnal_fee_view_search" model="ir.ui.view">
+        <field name="model">jurnal.fee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="article_id"/>
+                <filter string="To Bill" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Payee" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Kind" name="group_kind" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="jurnal_article_view_list_apc" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <header><button name="action_create_apc_invoice" type="object" string="Create Invoices" groups="account.group_account_invoice"/></header>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="code" decoration-bf="1"/>
+                <field name="name"/>
+                <field name="corresponding_id"/>
+                <field name="issue_id"/>
+                <field name="apc_discount" optional="show"/>
+                <field name="apc_total" sum="Total" width="150px" options="{'hide_trailing_zeros': true}"/>
+                <field name="apc_move_id" optional="show" groups="account.group_account_invoice"/>
+                <field name="apc_state" widget="badge" decoration-warning="apc_state == 'open'" decoration-info="apc_state == 'invoiced'" decoration-success="apc_state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_jurnal_fee" model="ir.actions.act_window">
+        <field name="name">Team Fees</field>
+        <field name="res_model">jurnal.fee</field>
+        <field name="path">journal-fees</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_open': 1, 'search_default_group_partner': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No fees yet</p><p>They appear when a job is finished. Add reviewers by hand.</p></field>
+    </record>
+    <record id="action_jurnal_apc" model="ir.actions.act_window">
+        <field name="name">Publication Fees</field>
+        <field name="res_model">jurnal.article</field>
+        <field name="path">journal-apc</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('apc_state', '!=', 'free'), ('stage', '!=', 'withdrawn')]</field>
+        <field name="context">{'search_default_apc_unpaid': 1}</field>
+        <field name="view_ids" eval="[Command.clear(), Command.create({'view_mode': 'list', 'view_id': ref('jurnal_keuangan.jurnal_article_view_list_apc')}), Command.create({'view_mode': 'form'})]"/>
+    </record>
+</odoo>

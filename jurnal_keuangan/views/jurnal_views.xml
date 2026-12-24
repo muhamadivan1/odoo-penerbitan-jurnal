@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_article_view_form" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_produksi.jurnal_article_view_form"/>
+        <field name="arch" type="xml">
+            <button name="action_withdraw" position="before">
+                <button name="action_create_apc_invoice" type="object" string="Invoice Publication Fee" invisible="apc_state != 'open' or stage == 'withdrawn'" groups="account.group_account_invoice"/>
+            </button>
+            <div name="button_box" position="inside">
+                <button name="action_view_apc_invoice" type="object" class="oe_stat_button" icon="fa-money" invisible="not apc_move_id" groups="account.group_account_invoice">
+                    <field name="apc_state" widget="statinfo" string="Publication Fee"/>
+                </button>
+            </div>
+            <page name="citation" position="after">
+                <page string="Fee" name="apc">
+                    <group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="apc_amount" readonly="apc_state in ('invoiced', 'paid')" options="{'hide_trailing_zeros': true}"/>
+                            <field name="apc_discount" readonly="apc_state in ('invoiced', 'paid')"/>
+                            <field name="apc_discount_reason" required="apc_discount" invisible="not apc_discount" readonly="apc_state in ('invoiced', 'paid')"/>
+                        </group>
+                        <group>
+                            <field name="apc_total" options="{'hide_trailing_zeros': true}"/>
+                            <field name="apc_state" widget="badge" decoration-warning="apc_state == 'open'" decoration-info="apc_state == 'invoiced'" decoration-success="apc_state == 'paid'"/>
+                            <field name="apc_move_id" invisible="not apc_move_id" groups="account.group_account_invoice"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+    <record id="jurnal_article_view_search" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_article_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="withdrawn" position="before">
+                <filter string="Fee Not Paid" name="apc_unpaid" domain="[('apc_state', 'in', ('open', 'invoiced'))]"/>
+            </filter>
+        </field>
+    </record>
+    <record id="jurnal_journal_view_form" model="ir.ui.view">
+        <field name="model">jurnal.journal</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_journal_view_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Fees" name="fees">
+                    <group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="apc_amount" options="{'hide_trailing_zeros': true}"/>
+                            <field name="apc_required"/>
+                        </group>
+                        <group><field name="apc_product_id"/></group>
+                    </group>
+                    <field name="fee_rate_ids">
+                        <list editable="bottom">
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="kind"/>
+                            <field name="unit"/>
+                            <field name="amount" options="{'hide_trailing_zeros': true}"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    <menuitem id="menu_jurnal_finance" name="Finance" parent="jurnal_base.menu_jurnal_root" sequence="60"/>
+    <menuitem id="menu_jurnal_apc" parent="menu_jurnal_finance" action="action_jurnal_apc" sequence="10"/>
+    <menuitem id="menu_jurnal_fee" parent="menu_jurnal_finance" action="action_jurnal_fee" sequence="20"/>
+</odoo>
