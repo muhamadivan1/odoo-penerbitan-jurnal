@@ -1,0 +1,150 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "%(created)s new articles, %(updated)s updated."
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_journal__ojs_token
+msgid "API Key"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid ""
+"Accepted articles are read every six hours. Nothing is ever changed in OJS."
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,help:jurnal_ojs.field_jurnal_journal__ojs_url
+msgid ""
+"Address of the journal in OJS, for example "
+"https://journal.example.ac.id/index.php/jti"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model,name:jurnal_ojs.model_jurnal_article
+msgid "Article"
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "Fill in the OJS address and API key first."
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,help:jurnal_ojs.field_jurnal_journal__ojs_token
+msgid "From your OJS profile, tab API Key."
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model,name:jurnal_ojs.model_jurnal_journal
+msgid "Journal"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.actions.server,name:jurnal_ojs.cron_ojs_sync_ir_actions_server
+msgid "Journal: read accepted articles from OJS"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_journal__ojs_synced_on
+msgid "Last Sync"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid "OJS"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_journal__ojs_url
+msgid "OJS Address"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_article__ojs_id
+msgid "OJS Number"
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "OJS cannot be reached. Check the address and try again."
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "OJS refused the API key. Create a new one in your OJS profile."
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid ""
+"OJS sent an answer that could not be read. Check the address of the journal."
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_article__ojs_link
+msgid "Ojs Link"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_article__ojs_title
+msgid "Ojs Title"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_article_view_form
+msgid "Open in OJS"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid "Sync from OJS"
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "The OJS address must start with https://."
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_article.py:0
+msgid "The title changed in OJS after layout started: %s"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model:ir.model.constraint,message:jurnal_ojs.constraint_jurnal_article_ojs_unique
+msgid "This OJS article was already imported."
+msgstr ""
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "Untitled"
+msgstr ""
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid "https://journal.example.ac.id/index.php/jti"
+msgstr ""

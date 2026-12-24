@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "%(created)s new articles, %(updated)s updated."
+msgstr "%(created)s naskah baru, %(updated)s diperbarui."
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_journal__ojs_token
+msgid "API Key"
+msgstr "Kunci API"
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid ""
+"Accepted articles are read every six hours. Nothing is ever changed in OJS."
+msgstr ""
+"Naskah yang diterima dibaca setiap enam jam. Data di OJS tidak pernah "
+"diubah."
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,help:jurnal_ojs.field_jurnal_journal__ojs_url
+msgid ""
+"Address of the journal in OJS, for example "
+"https://journal.example.ac.id/index.php/jti"
+msgstr ""
+"Alamat jurnal di OJS, misalnya https://journal.example.ac.id/index.php/jti"
+
+#. module: jurnal_ojs
+#: model:ir.model,name:jurnal_ojs.model_jurnal_article
+msgid "Article"
+msgstr "Naskah"
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "Fill in the OJS address and API key first."
+msgstr "Isi alamat OJS dan kunci API dulu."
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,help:jurnal_ojs.field_jurnal_journal__ojs_token
+msgid "From your OJS profile, tab API Key."
+msgstr "Dari profil OJS Anda, tab API Key."
+
+#. module: jurnal_ojs
+#: model:ir.model,name:jurnal_ojs.model_jurnal_journal
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: jurnal_ojs
+#: model:ir.actions.server,name:jurnal_ojs.cron_ojs_sync_ir_actions_server
+msgid "Journal: read accepted articles from OJS"
+msgstr "Jurnal: baca naskah diterima dari OJS"
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_journal__ojs_synced_on
+msgid "Last Sync"
+msgstr "Sinkron Terakhir"
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid "OJS"
+msgstr "OJS"
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_journal__ojs_url
+msgid "OJS Address"
+msgstr "Alamat OJS"
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_article__ojs_id
+msgid "OJS Number"
+msgstr "Nomor OJS"
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "OJS cannot be reached. Check the address and try again."
+msgstr "OJS tidak bisa dihubungi. Periksa alamatnya lalu coba lagi."
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "OJS refused the API key. Create a new one in your OJS profile."
+msgstr "OJS menolak kunci API. Buat kunci baru di profil OJS Anda."
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid ""
+"OJS sent an answer that could not be read. Check the address of the journal."
+msgstr "Jawaban OJS tidak bisa dibaca. Periksa alamat jurnalnya."
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_article__ojs_link
+msgid "Ojs Link"
+msgstr "Tautan OJS"
+
+#. module: jurnal_ojs
+#: model:ir.model.fields,field_description:jurnal_ojs.field_jurnal_article__ojs_title
+msgid "Ojs Title"
+msgstr "Judul di OJS"
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_article_view_form
+msgid "Open in OJS"
+msgstr "Buka di OJS"
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid "Sync from OJS"
+msgstr "Sinkron dari OJS"
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "The OJS address must start with https://."
+msgstr "Alamat OJS harus diawali https://."
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_article.py:0
+msgid "The title changed in OJS after layout started: %s"
+msgstr "Judul berubah di OJS setelah layout dimulai: %s"
+
+#. module: jurnal_ojs
+#: model:ir.model.constraint,message:jurnal_ojs.constraint_jurnal_article_ojs_unique
+msgid "This OJS article was already imported."
+msgstr "Naskah OJS ini sudah pernah diambil."
+
+#. module: jurnal_ojs
+#. odoo-python
+#: code:addons/jurnal_ojs/models/jurnal_journal.py:0
+msgid "Untitled"
+msgstr "Tanpa Judul"
+
+#. module: jurnal_ojs
+#: model_terms:ir.ui.view,arch_db:jurnal_ojs.jurnal_journal_view_form
+msgid "https://journal.example.ac.id/index.php/jti"
+msgstr "https://journal.example.ac.id/index.php/jti"

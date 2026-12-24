@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_ojs_sync" model="ir.cron">
+        <field name="name">Journal: read accepted articles from OJS</field>
+        <field name="model_id" ref="jurnal_base.model_jurnal_journal"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_ojs_sync()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>

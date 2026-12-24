@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_journal_view_form" model="ir.ui.view">
+        <field name="model">jurnal.journal</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_journal_view_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_ojs_sync" type="object" string="Sync from OJS" class="btn-primary" invisible="not ojs_url"/>
+            </header>
+            <notebook position="inside">
+                <page string="OJS" name="ojs">
+                    <group>
+                        <group>
+                            <field name="ojs_url" placeholder="https://journal.example.ac.id/index.php/jti"/>
+                            <field name="ojs_token" password="True"/>
+                        </group>
+                        <group><field name="ojs_synced_on"/></group>
+                    </group>
+                    <p class="text-muted">Accepted articles are read every six hours. Nothing is ever changed in OJS.</p>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    <record id="jurnal_article_view_form" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="inherit_id" ref="jurnal_base.jurnal_article_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_ojs" type="object" class="oe_stat_button" icon="fa-external-link" invisible="not ojs_link">
+                    <field name="ojs_id" widget="statinfo" string="Open in OJS" options="{'format': false}"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>
