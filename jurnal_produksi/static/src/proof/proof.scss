@@ -1,0 +1,89 @@
+// Dipakai bersama oleh formulir Odoo dan portal penulis
+.o_proof {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+}
+
+.o_proof_pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    max-height: 78vh;
+    overflow: auto;
+    background: #dfe5ec;
+}
+
+.o_proof_page {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    min-height: 200px;
+    flex: none;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(23, 35, 58, 0.3);
+
+    canvas {
+        display: block;
+        width: 100%;
+    }
+}
+
+.o_pin {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    margin: -26px 0 0 0; // ujung kiri bawah menunjuk tepat ke titik yang diklik
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 13px 13px 13px 0;
+    color: #fff;
+    background: #c2185b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+
+    &.o_pin_done {
+        background: #56647a;
+    }
+    &.o_pin_active {
+        z-index: 1;
+        outline: 3px solid #17233a;
+    }
+}
+
+.o_proof_marks {
+    width: 300px;
+    margin: 0;
+    padding-left: 22px;
+
+    li {
+        padding: 8px 0;
+        border-bottom: 1px solid #c3ccd8;
+    }
+    .o_mark_text {
+        all: unset;
+        display: block;
+        cursor: pointer;
+        margin-bottom: 6px;
+
+        &:focus-visible {
+            outline: 2px solid #2c4a9e;
+        }
+    }
+    .o_done .o_mark_text {
+        color: #56647a;
+        text-decoration: line-through;
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .o_proof {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .o_proof_marks {
+        width: auto;
+    }
+}

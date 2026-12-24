@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jurnal_produksi.Flatplan">
+        <Layout display="{ controlPanel: {} }" className="'o_flatplan'">
+            <t t-set-slot="control-panel-additional-actions"/>
+            <div t-if="!state.data" class="o_flatplan_empty">
+                <h2>No issue to lay out yet</h2>
+                <p>Plan an issue first, then place articles in it.</p>
+                <button class="btn btn-primary" t-on-click="openIssues">Open Issues</button>
+            </div>
+            <t t-else="">
+                <t t-set="issue" t-value="state.data.issue"/>
+                <aside class="o_flatplan_index">
+                    <select class="form-select" aria-label="Issue" t-on-change="(ev) => this.load(parseInt(ev.target.value))">
+                        <option t-foreach="state.data.issues" t-as="item" t-key="item.id" t-att-value="item.id" t-att-selected="item.id === issue.id" t-esc="item.name"/>
+                    </select>
+                    <p class="o_flatplan_facts">
+                        <strong><t t-esc="issue.page_total"/> pages</strong>, <t t-esc="publicationDate"/><br/>
+                        <span t-esc="printNote"/>
+                    </p>
+                    <ol t-ref="index" class="o_index">
+                        <li t-foreach="state.data.articles" t-as="article" t-key="article.id" class="o_index_row" t-att-data-id="article.id"
+                            t-att-class="{ o_picked: state.picked === article.id }" t-attf-style="--stage: var(--jurnal-{{ article.stage }})">
+                            <span t-if="state.data.can_edit" class="o_index_handle" title="Drag to move"><i class="fa fa-bars" role="img" aria-label="Drag to move"/></span>
+                            <button class="o_index_title" t-on-click="() => this.pick(article)" t-att-aria-pressed="state.picked === article.id ? 'true' : 'false'">
+                                <span class="o_index_name" t-esc="article.name"/>
+                                <span class="o_index_authors" t-esc="article.authors"/>
+                                <span class="o_index_stage" t-esc="stageLabels[article.stage]"/>
+                            </button>
+                            <span class="o_index_pages"><t t-esc="article.first"/>–<t t-esc="article.last"/></span>
+                            <span t-if="state.data.can_edit and state.picked === article.id" class="o_index_tools">
+                                <button class="btn btn-sm btn-light" t-att-disabled="article_first or state.busy" t-on-click="() => this.step(article, -1)">Move up</button>
+                                <button class="btn btn-sm btn-light" t-att-disabled="article_last or state.busy" t-on-click="() => this.step(article, 1)">Move down</button>
+                                <button class="btn btn-sm btn-link" t-on-click="() => this.openArticle(article.id)">Open</button>
+                            </span>
+                        </li>
+                    </ol>
+                    <p t-if="!state.data.articles.length" class="text-muted">No articles in this issue yet. Choose the issue on an article to place it here.</p>
+                </aside>
+                <section class="o_flatplan_board" t-ref="board" t-attf-style="--page: {{ state.size }}px; --ratio: {{ issue.ratio }}" t-att-class="{ o_has_pick: state.picked }">
+                    <div class="o_flatplan_bar">
+                        <button class="o_flatplan_name" t-on-click="openIssue" t-esc="issue.name"/>
+                        <ul class="o_stage_key">
+                            <li t-foreach="['accepted', 'copyedit', 'layout', 'proof', 'ready']" t-as="stage" t-key="stage" t-attf-style="--stage: var(--jurnal-{{ stage }})" t-esc="stageLabels[stage]"/>
+                        </ul>
+                        <label class="o_flatplan_zoom">Page size <input type="range" min="70" max="260" step="2" t-att-value="state.size" t-on-change="setSize"/></label>
+                    </div>
+                    <div class="o_spreads">
+                        <div t-foreach="spreads" t-as="spread" t-key="spread.key" class="o_spread">
+                            <t t-foreach="['left', 'right']" t-as="side" t-key="side">
+                                <t t-set="page" t-value="spread[side]"/>
+                                <div t-if="!page" class="o_sheet o_sheet_none"/>
+                                <div t-elif="!page.article" class="o_sheet o_sheet_blank">
+                                    <div class="o_paper"><span>Blank</span></div>
+                                    <div class="o_folio" t-esc="page.number"/>
+                                </div>
+                                <div t-else="" class="o_sheet" t-att-draggable="state.data.can_edit ? 'true' : 'false'"
+                                     t-attf-style="--stage: var(--jurnal-{{ page.article.stage }})"
+                                     t-att-data-first="page.inside === 1 ? page.article.id : undefined"
+                                     t-att-class="{ o_picked: state.picked === page.article.id, o_over: state.over === page.article.id }"
+                                     t-att-title="page.article.name"
+                                     t-on-click="() => this.pick(page.article)" t-on-dblclick="() => this.openArticle(page.article.id)"
+                                     t-on-dragstart="(ev) => this.onDragStart(ev, page.article)" t-on-dragover="(ev) => this.onDragOver(ev, page.article)"
+                                     t-on-drop.prevent="() => this.onDrop(page.article)" t-on-dragend="onDragEnd">
+                                    <div class="o_paper" t-att-class="{ o_first: page.inside === 1 }">
+                                        <div class="o_skeleton"/>
+                                        <canvas t-if="page.article.galley_id" t-key="page.article.galley_id + '-' + page.inside" t-att-data-galley="page.article.galley_id" t-att-data-page="page.inside"/>
+                                    </div>
+                                    <div class="o_folio"><t t-esc="page.number"/><span t-if="page.inside === 1" class="o_folio_code" t-esc="page.article.code"/></div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </Layout>
+    </t>
+</templates>

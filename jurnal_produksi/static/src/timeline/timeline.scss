@@ -1,0 +1,238 @@
+.o_timeline.o_content {
+    display: flex;
+    flex-direction: column;
+    color: var(--jurnal-ink);
+    background: var(--jurnal-board);
+}
+
+.o_timeline_bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 12px 16px;
+}
+
+.o_kind_copyedit {
+    --kind: var(--jurnal-copyedit);
+}
+.o_kind_layout {
+    --kind: var(--jurnal-layout);
+}
+.o_kind_proof {
+    --kind: var(--jurnal-proof);
+}
+
+.o_kind_key {
+    display: flex;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li::before {
+        content: "";
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 6px;
+        vertical-align: -1px;
+        background: var(--kind);
+    }
+}
+
+.o_timeline_scroll {
+    flex: 1;
+    overflow: auto;
+}
+
+.o_timeline_grid {
+    display: grid;
+    grid-template-columns: 220px minmax(calc(var(--days) * 40px), 1fr);
+    background: var(--jurnal-paper);
+}
+
+.o_corner,
+.o_days {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--jurnal-paper);
+    border-bottom: 1px solid var(--jurnal-rule);
+}
+
+.o_corner,
+.o_person {
+    position: sticky;
+    left: 0;
+    background: var(--jurnal-paper);
+    border-right: 1px solid var(--jurnal-rule);
+}
+
+.o_corner {
+    z-index: 5;
+}
+
+.o_days {
+    display: flex;
+}
+
+.o_day {
+    position: relative;
+    flex: 1;
+    padding: 22px 0 6px;
+    text-align: center;
+    line-height: 1.25;
+
+    .o_month {
+        position: absolute;
+        top: 3px;
+        left: 6px;
+        white-space: nowrap;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    .o_day_name {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--jurnal-muted);
+    }
+    &.o_off {
+        color: var(--jurnal-muted);
+    }
+    &.o_today .o_day_number {
+        display: inline-block;
+        min-width: 24px;
+        border-radius: 12px;
+        color: #fff;
+        background: var(--jurnal-proof);
+    }
+}
+
+.o_person {
+    z-index: 2;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--jurnal-rule);
+
+    img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    .o_clash {
+        color: #a3152d;
+        font-weight: 600;
+    }
+}
+
+.o_track {
+    position: relative;
+    border-bottom: 1px solid var(--jurnal-rule);
+}
+
+.o_stripes {
+    position: absolute;
+    inset: 0;
+    display: flex;
+
+    span {
+        flex: 1;
+        border-left: 1px solid #edf0f4;
+
+        &.o_off {
+            background: #edf0f4;
+        }
+        &.o_today {
+            background: color-mix(in srgb, var(--jurnal-proof) 7%, white);
+        }
+    }
+}
+
+.o_job {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px 0 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--kind);
+    border-radius: 3px;
+    border: 1px solid #fff;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &.o_fixed {
+        cursor: pointer;
+    }
+    &:focus-visible {
+        outline: 2px solid var(--jurnal-ink);
+        outline-offset: 1px;
+    }
+    // Belum dimulai: hanya garis tepi. Sedang dikerjakan: warna penuh. Selesai: redup
+    &.o_job_todo {
+        color: var(--kind);
+        background: color-mix(in srgb, var(--kind) 12%, white);
+        border-color: var(--kind);
+    }
+    &.o_job_done {
+        color: var(--jurnal-muted);
+        background: #dfe4ea;
+        cursor: pointer;
+    }
+    &.o_late {
+        border: 2px solid #a3152d;
+    }
+    &.o_dragging {
+        z-index: 4;
+        cursor: grabbing;
+        box-shadow: 0 5px 14px rgba(23, 35, 58, 0.3);
+    }
+}
+
+.o_job_code {
+    font-weight: 700;
+}
+
+.o_job_title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_job_late {
+    margin-left: auto;
+    padding: 0 6px;
+    border-radius: 3px;
+    color: #fff;
+    background: #a3152d;
+    font-size: 0.75rem;
+}
+
+.o_grip {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 9px;
+    cursor: ew-resize;
+
+    &:hover {
+        background: rgba(23, 35, 58, 0.25);
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .o_timeline_grid {
+        grid-template-columns: 118px minmax(calc(var(--days) * 34px), 1fr);
+    }
+    .o_person img,
+    .o_timeline_hint {
+        display: none;
+    }
+}

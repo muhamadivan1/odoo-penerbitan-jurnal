@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jurnal_produksi.Timeline">
+        <Layout display="{ controlPanel: {} }" className="'o_timeline'">
+            <div class="o_timeline_bar">
+                <div class="btn-group">
+                    <button class="btn btn-secondary" aria-label="One week earlier" t-on-click="() => this.move(-7)"><i class="fa fa-chevron-left"/></button>
+                    <button class="btn btn-secondary" t-on-click="() => this.move(0)">Today</button>
+                    <button class="btn btn-secondary" aria-label="One week later" t-on-click="() => this.move(7)"><i class="fa fa-chevron-right"/></button>
+                </div>
+                <select class="form-select w-auto" aria-label="Period" t-on-change="setDays">
+                    <option t-foreach="[14, 21, 42]" t-as="period" t-key="period" t-att-value="period" t-att-selected="period === state.days"><t t-esc="period / 7"/> weeks</option>
+                </select>
+                <ul class="o_kind_key">
+                    <li t-foreach="['copyedit', 'layout', 'proof']" t-as="kind" t-key="kind" t-attf-class="o_kind_{{ kind }}" t-esc="kindLabels[kind]"/>
+                </ul>
+                <span t-if="state.data.can_plan" class="text-muted ms-auto o_timeline_hint">Drag a bar to another day or person. Pull its right edge to give more time.</span>
+            </div>
+            <div class="o_timeline_scroll">
+                <div class="o_timeline_grid" t-ref="grid" t-attf-style="--days: {{ state.days }}">
+                    <div class="o_corner"/>
+                    <div class="o_days">
+                        <div t-foreach="days" t-as="day" t-key="day.key" class="o_day" t-att-class="{ o_off: day.off, o_today: day.today }">
+                            <span class="o_month" t-esc="day.month"/>
+                            <span class="o_day_name" t-esc="day.name"/>
+                            <span class="o_day_number" t-esc="day.number"/>
+                        </div>
+                    </div>
+                    <t t-foreach="rows" t-as="row" t-key="row.id or 'none'">
+                        <div class="o_person">
+                            <img t-if="row.id" t-attf-src="/web/image/res.users/{{ row.id }}/avatar_128" alt=""/>
+                            <div class="min-w-0">
+                                <div class="fw-bold text-truncate" t-esc="row.name"/>
+                                <div class="small text-muted" t-if="row.id"><t t-esc="row.open_pages"/> pages, <t t-esc="number(row.load_days)"/> days of work</div>
+                                <div class="small o_clash" t-if="row.clash">Jobs overlap</div>
+                            </div>
+                        </div>
+                        <div class="o_track" t-att-data-user="row.id or ''" t-attf-style="min-height: {{ row.height }}px">
+                            <div class="o_stripes"><span t-foreach="days" t-as="day" t-key="day.key" t-att-class="{ o_off: day.off, o_today: day.today }"/></div>
+                            <div t-foreach="row.jobs" t-as="job" t-key="job.id" role="button" tabindex="0" t-att-style="style(job)" t-att-title="tooltip(job)"
+                                 t-attf-class="o_job o_kind_{{ job.kind }} o_job_{{ job.state }}" t-att-class="{ o_late: job.late, o_dragging: state.drag?.id === job.id, o_fixed: !state.data.can_plan }"
+                                 t-on-pointerdown="(ev) => this.onPointerDown(ev, job, false)" t-on-click="() => this.openArticle(job)" t-on-keydown="(ev) => this.onKeydown(ev, job)">
+                                <span class="o_job_code"><t t-esc="job.code"/><t t-if="job.round > 1"> #<t t-esc="job.round"/></t></span>
+                                <span class="o_job_title" t-esc="job.title"/>
+                                <span t-if="job.late" class="o_job_late">Late</span>
+                                <span t-if="state.data.can_plan and job.state !== 'done'" class="o_grip" t-on-pointerdown.stop="(ev) => this.onPointerDown(ev, job, true)"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            <p t-if="!state.data.members.length" class="p-4 text-muted">No one is in the production team yet. Add people under Configuration.</p>
+        </Layout>
+    </t>
+</templates>

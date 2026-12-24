@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jurnal_produksi.ProofField">
+        <div class="o_proof" t-ref="root" t-if="props.record.resId">
+            <div class="o_proof_pages">
+                <p t-if="state.error" class="alert alert-warning">The preview could not be drawn. <a t-att-href="url">Download the PDF</a></p>
+                <div t-foreach="pages" t-as="number" t-key="number" class="o_proof_page">
+                    <canvas t-att-data-page="number"/>
+                    <button t-foreach="state.marks.filter((m) => m.page === number)" t-as="mark" t-key="mark.id" type="button" class="o_pin" t-att-data-pin="mark.id"
+                            t-attf-style="left: {{ mark.x * 100 }}%; top: {{ mark.y * 100 }}%" t-att-class="{ o_pin_done: mark.state !== 'open', o_pin_active: state.active === mark.id }"
+                            t-att-title="mark.body" t-on-click="() => this.show(mark)" t-esc="state.marks.indexOf(mark) + 1"/>
+                </div>
+            </div>
+            <ol t-if="state.marks.length" class="o_proof_marks">
+                <li t-foreach="state.marks" t-as="mark" t-key="mark.id" t-att-class="{ o_done: mark.state !== 'open', o_active: state.active === mark.id }">
+                    <button type="button" class="o_mark_text" t-on-click="() => this.show(mark)"><strong>p. <t t-esc="mark.page"/></strong> <t t-esc="mark.body"/></button>
+                    <button t-if="mark.state === 'open'" type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.fix(mark)">Fixed</button>
+                    <span t-else="" class="small text-muted" t-esc="labels[mark.state]"/>
+                </li>
+            </ol>
+        </div>
+    </t>
+</templates>
