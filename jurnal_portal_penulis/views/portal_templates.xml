@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'jurnal_articles'" class="breadcrumb-item active">My Articles</li>
+            <t t-if="page_name == 'jurnal_proof'">
+                <li t-if="not user_id._is_public()" class="breadcrumb-item"><a href="/my/articles">My Articles</a></li>
+                <li class="breadcrumb-item active" t-out="article.code"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home" inherit_id="portal.portal_my_home" customize_show="True">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/jurnal_portal_penulis/static/description/icon.png'"/>
+                <t t-set="title">My Articles</t>
+                <t t-set="text">Follow your articles and check their proofs</t>
+                <t t-set="url" t-value="'/my/articles'"/>
+                <t t-set="placeholder_count" t-value="'article_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_articles" name="My Articles">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="False"/>
+            <t t-set="labels" t-value="dict(articles._fields['stage']._description_selection(request.env))"/>
+            <h2 class="mb-4">My Articles</h2>
+            <p t-if="not articles">You have no articles in production.</p>
+            <article t-foreach="articles" t-as="article" class="o_my_article">
+                <div class="d-flex flex-wrap gap-3 align-items-start">
+                    <div class="flex-grow-1">
+                        <h4 class="mb-1" t-out="article.name"/>
+                        <p class="text-muted mb-2"><t t-out="article.code"/>, <t t-out="article.issue_id.name or article.journal_id.name"/></p>
+                    </div>
+                    <a t-if="article.current_galley_id.state in ('sent', 'approved', 'corrections')" t-attf-href="/my/proofs/{{ article.current_galley_id.id }}" t-attf-class="btn {{ 'btn-primary' if article.current_galley_id.state == 'sent' else 'btn-light' }}">
+                        <t t-if="article.current_galley_id.state == 'sent'">Check Proof</t><t t-else="">View Proof</t>
+                    </a>
+                </div>
+                <!-- Tahapnya memang berurutan, jadi garis kemajuan ini membawa arti -->
+                <ol class="o_steps">
+                    <li t-foreach="steps" t-as="step" t-att-class="'o_past' if step_index &lt; steps.index(article.stage) else 'o_now' if step == article.stage else ''" t-att-aria-current="'step' if step == article.stage else None"><span t-out="labels[step]"/></li>
+                </ol>
+                <p t-if="article.doi and article.stage == 'published'" class="mb-0"><a t-attf-href="https://doi.org/{{ article.doi }}" t-out="'https://doi.org/' + article.doi"/></p>
+            </article>
+        </t>
+    </template>
+
+    <template id="portal_proof" name="Check Proof">
+        <t t-call="portal.portal_layout">
+            <t t-set="is_open" t-value="galley.state == 'sent'"/>
+            <header class="o_proof_head">
+                <h2 class="mb-1" t-out="article.name"/>
+                <p class="text-muted"><t t-out="article.author_names"/><br/><t t-out="article.issue_id.name or article.journal_id.name"/>, version <t t-out="galley.version"/>, <t t-out="galley.page_count"/> pages</p>
+            </header>
+            <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+            <div t-if="galley.state == 'approved'" class="alert alert-success" role="status">You approved this proof. Thank you, the article is ready for publication.</div>
+            <div t-elif="galley.state == 'corrections'" class="alert alert-info" role="status">Your corrections were sent to the layout editor. You will get a new proof.</div>
+            <div t-elif="galley.state == 'replaced'" class="alert alert-warning" role="alert">A newer proof exists. Please use the link in the latest email.</div>
+            <p t-elif="is_open" class="lead fs-6">Click on the page where something should change and write what is wrong. Please answer before <strong t-field="galley.answer_due"/>.</p>
+            <div class="o_proof o_author_proof" t-att-data-galley="galley.id" t-att-data-token="access_token" t-att-data-open="'1' if is_open else ''">
+                <div class="o_proof_pages">
+                    <p class="o_proof_error alert alert-warning d-none">The preview could not be drawn. <a t-attf-href="/my/proofs/{{ galley.id }}/pdf?access_token={{ access_token }}">Open the PDF</a></p>
+                    <div t-foreach="range(1, galley.page_count + 1)" t-as="number" class="o_proof_page" t-att-data-page="number"><canvas t-att-data-page="number"/></div>
+                </div>
+                <div class="o_proof_side">
+                    <h5>Corrections</h5>
+                    <p class="o_no_marks text-muted">No corrections yet.</p>
+                    <ol class="o_proof_marks"/>
+                    <form t-if="is_open" t-attf-action="/my/proofs/{{ galley.id }}/answer" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="access_token" t-att-value="access_token"/>
+                        <label for="note" class="form-label">Message for the editor (optional)</label>
+                        <textarea id="note" name="note" rows="3" maxlength="2000" class="form-control mb-3"/>
+                        <button name="decision" value="approve" class="o_approve btn btn-primary w-100 mb-2">Approve for Publication</button>
+                        <button name="decision" value="corrections" class="o_send btn btn-secondary w-100">Send Corrections</button>
+                    </form>
+                    <p t-if="galley.answer_note"><strong>Message</strong><br/><t t-out="galley.answer_note"/></p>
+                    <a class="d-block mt-3" t-attf-href="/my/proofs/{{ galley.id }}/pdf?access_token={{ access_token }}">Open the PDF</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

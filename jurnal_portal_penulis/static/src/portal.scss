@@ -1,0 +1,81 @@
+.o_author_proof {
+    margin-bottom: 40px;
+
+    &.o_can_mark .o_proof_page {
+        cursor: crosshair;
+    }
+    .o_proof_side {
+        width: 300px;
+    }
+    .o_proof_marks {
+        width: auto;
+        margin-bottom: 20px;
+        max-height: 40vh;
+        overflow: auto;
+    }
+    .o_active {
+        background: #fdeaf2;
+    }
+}
+
+.o_mark_form {
+    position: absolute;
+    z-index: 5;
+    width: 45%;
+    min-width: 220px;
+    max-width: 290px;
+    padding: 10px;
+    background: #fff;
+    border: 2px solid #c2185b;
+    border-radius: 0 6px 6px 6px;
+    box-shadow: 0 6px 20px rgba(23, 35, 58, 0.3);
+    cursor: default;
+
+    textarea {
+        margin-bottom: 8px;
+    }
+}
+
+.o_my_article {
+    padding: 20px 0;
+    border-top: 1px solid #c3ccd8;
+}
+
+.o_steps {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+
+    li {
+        flex: 1;
+        min-width: 0;
+        padding-top: 7px;
+        border-top: 5px solid #d7dee7;
+        color: #56647a;
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+
+        &.o_past {
+            border-color: #2c4a9e;
+        }
+        &.o_now {
+            border-color: #c2185b;
+            color: #17233a;
+            font-weight: 700;
+        }
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .o_author_proof .o_proof_side {
+        width: auto;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .o_steps li:not(.o_now) span {
+        display: none;
+    }
+}

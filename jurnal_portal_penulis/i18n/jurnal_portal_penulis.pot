@@ -1,0 +1,186 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ", version"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "<strong>Message</strong><br/>"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "A newer proof exists. Please use the link in the latest email."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Add Correction"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Approve for Publication"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Cancel"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+msgid "Check Proof"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ""
+"Click on the page where something should change and write what is wrong. "
+"Please answer before"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Correction"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Corrections"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Editor: %s"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_home
+msgid "Follow your articles and check their proofs"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Message for the editor (optional)"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_home
+msgid "My Articles"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "No corrections yet."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Open the PDF"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Remove"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Send Corrections"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "The correction is outside the page."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "The correction was not saved. Try again."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "The preview could not be drawn."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "This proof does not exist."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "This proof has already been answered or replaced."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+msgid "View Proof"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "What should change here?"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "Write what should change."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ""
+"You approved this proof. Thank you, the article is ready for publication."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+msgid "You have no articles in production."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ""
+"Your corrections were sent to the layout editor. You will get a new proof."
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "p. %s"
+msgstr ""
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "pages"
+msgstr ""

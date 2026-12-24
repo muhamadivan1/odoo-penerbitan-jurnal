@@ -1,0 +1,194 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ", version"
+msgstr ", versi"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "<strong>Message</strong><br/>"
+msgstr "<strong>Pesan</strong><br/>"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "A newer proof exists. Please use the link in the latest email."
+msgstr ""
+"Sudah ada bukti cetak yang lebih baru. Gunakan tautan di email terakhir."
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Add Correction"
+msgstr "Tambah Koreksi"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Approve for Publication"
+msgstr "Setujui untuk Diterbitkan"
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Cancel"
+msgstr "Batalkan"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+msgid "Check Proof"
+msgstr "Periksa Bukti Cetak"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ""
+"Click on the page where something should change and write what is wrong. "
+"Please answer before"
+msgstr ""
+"Klik bagian halaman yang perlu diubah, lalu tulis apa yang salah. Mohon "
+"dijawab sebelum"
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Correction"
+msgstr "Koreksi"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Corrections"
+msgstr "Koreksi"
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Editor: %s"
+msgstr "Editor: %s"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_home
+msgid "Follow your articles and check their proofs"
+msgstr "Ikuti naskah Anda dan periksa bukti cetaknya"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Message for the editor (optional)"
+msgstr "Pesan untuk redaksi (tidak wajib)"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_home
+msgid "My Articles"
+msgstr "Naskah Saya"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "No corrections yet."
+msgstr "Belum ada koreksi."
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Open the PDF"
+msgstr "Buka PDF"
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "Remove"
+msgstr "Hapus"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "Send Corrections"
+msgstr "Kirim Koreksi"
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "The correction is outside the page."
+msgstr "Posisi koreksi berada di luar halaman."
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "The correction was not saved. Try again."
+msgstr "Koreksi belum tersimpan. Coba lagi."
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "The preview could not be drawn."
+msgstr "Pratinjau tidak bisa ditampilkan."
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "This proof does not exist."
+msgstr "Bukti cetak ini tidak ada."
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "This proof has already been answered or replaced."
+msgstr "Bukti cetak ini sudah dijawab atau sudah diganti."
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+msgid "View Proof"
+msgstr "Lihat Bukti Cetak"
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "What should change here?"
+msgstr "Apa yang perlu diubah di sini?"
+
+#. module: jurnal_portal_penulis
+#. odoo-python
+#: code:addons/jurnal_portal_penulis/controllers/portal.py:0
+msgid "Write what should change."
+msgstr "Tulis apa yang perlu diubah."
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ""
+"You approved this proof. Thank you, the article is ready for publication."
+msgstr ""
+"Anda sudah menyetujui bukti cetak ini. Terima kasih, naskah siap "
+"diterbitkan."
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_my_articles
+msgid "You have no articles in production."
+msgstr "Anda belum punya naskah dalam produksi."
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid ""
+"Your corrections were sent to the layout editor. You will get a new proof."
+msgstr ""
+"Koreksi Anda sudah dikirim ke layout editor. Anda akan menerima bukti cetak "
+"baru."
+
+#. module: jurnal_portal_penulis
+#. odoo-javascript
+#: code:addons/jurnal_portal_penulis/static/src/author_proof.js:0
+msgid "p. %s"
+msgstr "hlm. %s"
+
+#. module: jurnal_portal_penulis
+#: model_terms:ir.ui.view,arch_db:jurnal_portal_penulis.portal_proof
+msgid "pages"
+msgstr "halaman"
