@@ -12,8 +12,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
@@ -35,17 +35,17 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U odoo" --health-interval 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: addons
       # Odoo dijalankan dari kode sumber resmi, supaya tes memakai versi 19.0 terbaru
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: odoo/odoo
           ref: "19.0"
           path: odoo
           fetch-depth: 1
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
