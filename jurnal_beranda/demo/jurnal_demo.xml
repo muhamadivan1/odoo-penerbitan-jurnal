@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Data contoh, semuanya fiktif. Naskah melewati tahapnya lewat fungsi yang sama dengan tombol, sebagai pengguna yang berhak (uid). -->
+<odoo noupdate="1">
+    <!-- Perusahaan sendiri dengan rupiah, supaya tidak tercampur data contoh bawaan Odoo -->
+    <record id="company_jurnal" model="res.company">
+        <field name="name">Penerbit Arunika (Contoh)</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="currency_id" ref="base.IDR"/>
+        <field name="city">Bandung</field>
+        <field name="email">jurnal@arunika.example.com</field>
+        <field name="logo" type="base64" file="jurnal_beranda/demo/berkas/logo.png"/>
+    </record>
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]"/>
+        <value eval="'generic_coa'"/>
+        <value model="res.company" eval="obj().env.ref('jurnal_beranda.company_jurnal')"/>
+    </function>
+    <!-- Bagan akun umum mengubah mata uang menjadi dolar, jadi dikembalikan ke rupiah sebelum ada transaksi -->
+    <record id="base.IDR" model="res.currency">
+        <field name="active" eval="True"/>
+    </record>
+    <record id="company_jurnal" model="res.company">
+        <field name="currency_id" ref="base.IDR"/>
+    </record>
+    <!-- Pengguna. Password sama dengan login -->
+    <record id="user_nadia" model="res.users">
+        <field name="name">Nadia Prameswari</field>
+        <field name="login">nadia</field>
+        <field name="password">nadia</field>
+        <field name="email">nadia@arunika.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('jurnal_base.group_jurnal_manager')])]"/>
+    </record>
+    <record id="user_raka" model="res.users">
+        <field name="name">Raka Adiputra</field>
+        <field name="login">raka</field>
+        <field name="password">raka</field>
+        <field name="email">raka@arunika.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('jurnal_base.group_jurnal_user')])]"/>
+    </record>
+    <record id="user_sekar" model="res.users">
+        <field name="name">Sekar Maharani</field>
+        <field name="login">sekar</field>
+        <field name="password">sekar</field>
+        <field name="email">sekar@arunika.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('jurnal_base.group_jurnal_user')])]"/>
+    </record>
+    <record id="user_bima" model="res.users">
+        <field name="name">Bima Anggara</field>
+        <field name="login">bima</field>
+        <field name="password">bima</field>
+        <field name="email">bima@arunika.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('jurnal_base.group_jurnal_user')])]"/>
+    </record>
+    <record id="user_tania" model="res.users">
+        <field name="name">Tania Kusuma</field>
+        <field name="login">tania</field>
+        <field name="password">tania</field>
+        <field name="email">tania@arunika.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('jurnal_base.group_jurnal_user')])]"/>
+    </record>
+    <record id="user_yuni" model="res.users">
+        <field name="name">Yuni Kartika</field>
+        <field name="login">yuni</field>
+        <field name="password">yuni</field>
+        <field name="email">yuni@arunika.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('jurnal_base.group_jurnal_user'), ref('account.group_account_invoice')])]"/>
+    </record>
+    <record id="base.user_admin" model="res.users">
+        <field name="company_ids" eval="[Command.link(ref('company_jurnal'))]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="tz">Asia/Jakarta</field>
+    </record>
+    <!-- Tim produksi dan kecepatannya -->
+    <record id="member_bima" model="jurnal.member">
+        <field name="user_id" ref="user_bima"/>
+        <field name="pages_per_day">7</field>
+        <field name="does_copyedit" eval="True"/>
+        <field name="company_id" ref="company_jurnal"/>
+    </record>
+    <record id="member_tania" model="jurnal.member">
+        <field name="user_id" ref="user_tania"/>
+        <field name="pages_per_day">5</field>
+        <field name="does_copyedit" eval="True"/>
+        <field name="does_proof" eval="True"/>
+        <field name="company_id" ref="company_jurnal"/>
+    </record>
+    <record id="member_raka" model="jurnal.member">
+        <field name="user_id" ref="user_raka"/>
+        <field name="pages_per_day">5</field>
+        <field name="does_layout" eval="True"/>
+        <field name="company_id" ref="company_jurnal"/>
+    </record>
+    <record id="member_sekar" model="jurnal.member">
+        <field name="user_id" ref="user_sekar"/>
+        <field name="pages_per_day">4</field>
+        <field name="does_layout" eval="True"/>
+        <field name="company_id" ref="company_jurnal"/>
+    </record>
+    <!-- Jurnal. ISSN 0000 dan awalan DOI 10.5555 memang khusus untuk contoh -->
+    <record id="journal_jti" model="jurnal.journal">
+        <field name="name">Jurnal Teknologi Informasi Arunika</field>
+        <field name="code">JTI</field>
+        <field name="color">8</field>
+        <field name="editor_id" ref="user_nadia"/>
+        <field name="issn_online">0000-0000</field>
+        <field name="issn_print">0000-0019</field>
+        <field name="doi_prefix">10.5555</field>
+        <field name="apc_amount">750000</field>
+        <field name="company_id" ref="company_jurnal"/>
+    </record>
+    <record id="journal_jek" model="jurnal.journal">
+        <field name="name">Jurnal Ekonomi Kerakyatan Arunika</field>
+        <field name="code">JEK</field>
+        <field name="color">5</field>
+        <field name="editor_id" ref="user_nadia"/>
+        <field name="issn_online">0000-0027</field>
+        <field name="doi_prefix">10.5555</field>
+        <field name="proof_days">4</field>
+        <field name="company_id" ref="company_jurnal"/>
+    </record>
+    <record id="rate_jti_review" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="kind">review</field>
+        <field name="unit">article</field>
+        <field name="amount">150000</field>
+    </record>
+    <record id="rate_jti_copyedit" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="kind">copyedit</field>
+        <field name="unit">page</field>
+        <field name="amount">12000</field>
+    </record>
+    <record id="rate_jti_layout" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="kind">layout</field>
+        <field name="unit">page</field>
+        <field name="amount">20000</field>
+    </record>
+    <record id="rate_jti_proof" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="kind">proof</field>
+        <field name="unit">page</field>
+        <field name="amount">8000</field>
+    </record>
+    <record id="rate_jek_review" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="kind">review</field>
+        <field name="unit">article</field>
+        <field name="amount">150000</field>
+    </record>
+    <record id="rate_jek_copyedit" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="kind">copyedit</field>
+        <field name="unit">page</field>
+        <field name="amount">12000</field>
+    </record>
+    <record id="rate_jek_layout" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="kind">layout</field>
+        <field name="unit">page</field>
+        <field name="amount">20000</field>
+    </record>
+    <record id="rate_jek_proof" model="jurnal.fee.rate">
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="kind">proof</field>
+        <field name="unit">page</field>
+        <field name="amount">8000</field>
+    </record>
+    <record id="issue_jti_1" model="jurnal.issue">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="volume">8</field>
+        <field name="number">1</field>
+        <field name="planned_date" eval="(DateTime.today() + relativedelta(days=-24)).date()"/>
+    </record>
+    <record id="issue_jti_2" model="jurnal.issue">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="volume">8</field>
+        <field name="number">2</field>
+        <field name="planned_date" eval="(DateTime.today() + relativedelta(days=9)).date()"/>
+        <field name="start_page">26</field>
+        <field name="theme">Edisi khusus sistem informasi daerah</field>
+    </record>
+    <record id="issue_jti_3" model="jurnal.issue">
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="volume">9</field>
+        <field name="number">1</field>
+        <field name="planned_date" eval="(DateTime.today() + relativedelta(days=150)).date()"/>
+    </record>
+    <record id="issue_jek_1" model="jurnal.issue">
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="volume">5</field>
+        <field name="number">1</field>
+        <field name="planned_date" eval="(DateTime.today() + relativedelta(days=34)).date()"/>
+    </record>
+    <!-- Edisi yang sudah terbit -->
+    <record id="partner_raditya_mahesa" model="res.partner">
+        <field name="name">Raditya Mahesa</field>
+        <field name="email">raditya.mahesa@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_sinta_purnama" model="res.partner">
+        <field name="name">Sinta Purnama</field>
+        <field name="email">sinta.purnama@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_antrean" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Perancangan Sistem Antrean Layanan Akademik Berbasis Web</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">10</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-66)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_raditya_mahesa'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_sinta_purnama'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_1"/>
+    </record>
+    <record id="partner_galih_permadi" model="res.partner">
+        <field name="name">Galih Permadi</field>
+        <field name="email">galih.permadi@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_wulan_safitri" model="res.partner">
+        <field name="name">Wulan Safitri</field>
+        <field name="email">wulan.safitri@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_anton_gunadi" model="res.partner">
+        <field name="name">Anton Gunadi</field>
+        <field name="email">anton.gunadi@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_arsip" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Pengelolaan Arsip Digital pada Kantor Desa dengan Klasifikasi Otomatis</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">20</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-63)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_galih_permadi'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_wulan_safitri'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False}), Command.create({'partner_id': ref('partner_anton_gunadi'), 'sequence': 2, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_1"/>
+    </record>
+    <record id="partner_mira_lestari" model="res.partner">
+        <field name="name">Mira Lestari</field>
+        <field name="email">mira.lestari@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_yoga_prakoso" model="res.partner">
+        <field name="name">Yoga Prakoso</field>
+        <field name="email">yoga.prakoso@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_presensi" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Presensi Perkuliahan Menggunakan Kode QR yang Berganti Berkala</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">30</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-60)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_mira_lestari'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_yoga_prakoso'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_1"/>
+    </record>
+    <record id="partner_hendra_saputra" model="res.partner">
+        <field name="name">Hendra Saputra</field>
+        <field name="email">hendra.saputra@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_laras_ayuningtyas" model="res.partner">
+        <field name="name">Laras Ayuningtyas</field>
+        <field name="email">laras.ayuningtyas@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_irigasi" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Pemantauan Kelembapan Tanah untuk Irigasi Kebun Sayur Skala Kecil</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">40</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-56)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_hendra_saputra'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_laras_ayuningtyas'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_1"/>
+    </record>
+    <record id="partner_rizal_maulana" model="res.partner">
+        <field name="name">Rizal Maulana</field>
+        <field name="email">rizal.maulana@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_dina_oktaviani" model="res.partner">
+        <field name="name">Dina Oktaviani</field>
+        <field name="email">dina.oktaviani@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_pasar" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Aplikasi Pencatatan Kios untuk Pengelola Pasar Tradisional</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">50</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-53)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_rizal_maulana'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_dina_oktaviani'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_1"/>
+    </record>
+    <function model="jurnal.issue" name="action_start" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('issue_jti_1')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_antrean')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_antrean')]"/>
+    </function>
+    <record id="galley_antrean_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/antrean.pdf"/>
+        <field name="pdf_name">antrean.pdf</field>
+        <field name="article_id" ref="article_antrean"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_antrean_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_antrean_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_antrean_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_antrean_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_antrean').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-61)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-58)).date(), 'done_on': (DateTime.today() + relativedelta(days=-58)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_antrean').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-53)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-50)).date(), 'done_on': (DateTime.today() + relativedelta(days=-50)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_antrean').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-47)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-44)).date(), 'done_on': (DateTime.today() + relativedelta(days=-44)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_arsip')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_arsip')]"/>
+    </function>
+    <record id="galley_arsip_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/arsip.pdf"/>
+        <field name="pdf_name">arsip.pdf</field>
+        <field name="article_id" ref="article_arsip"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_arsip_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_arsip_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_arsip_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_arsip_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_arsip').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-58)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-55)).date(), 'done_on': (DateTime.today() + relativedelta(days=-55)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_arsip').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-49)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-46)).date(), 'done_on': (DateTime.today() + relativedelta(days=-46)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_arsip').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-43)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-40)).date(), 'done_on': (DateTime.today() + relativedelta(days=-40)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_presensi')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_presensi')]"/>
+    </function>
+    <record id="galley_presensi_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/presensi.pdf"/>
+        <field name="pdf_name">presensi.pdf</field>
+        <field name="article_id" ref="article_presensi"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_presensi_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_presensi_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_presensi_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_presensi_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_presensi').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-55)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-52)).date(), 'done_on': (DateTime.today() + relativedelta(days=-52)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_presensi').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-46)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-43)).date(), 'done_on': (DateTime.today() + relativedelta(days=-43)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_presensi').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-40)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-37)).date(), 'done_on': (DateTime.today() + relativedelta(days=-37)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_irigasi')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_irigasi')]"/>
+    </function>
+    <record id="galley_irigasi_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/irigasi.pdf"/>
+        <field name="pdf_name">irigasi.pdf</field>
+        <field name="article_id" ref="article_irigasi"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_irigasi_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_irigasi_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_irigasi_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_irigasi_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_irigasi').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-51)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-48)).date(), 'done_on': (DateTime.today() + relativedelta(days=-48)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_irigasi').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-41)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-38)).date(), 'done_on': (DateTime.today() + relativedelta(days=-38)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_irigasi').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-36)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-33)).date(), 'done_on': (DateTime.today() + relativedelta(days=-33)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_pasar')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_pasar')]"/>
+    </function>
+    <record id="galley_pasar_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/pasar.pdf"/>
+        <field name="pdf_name">pasar.pdf</field>
+        <field name="article_id" ref="article_pasar"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_pasar_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_pasar_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_pasar_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_pasar_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_pasar').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-48)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-45)).date(), 'done_on': (DateTime.today() + relativedelta(days=-45)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_pasar').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-38)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-35)).date(), 'done_on': (DateTime.today() + relativedelta(days=-35)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_pasar').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-32)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-29)).date(), 'done_on': (DateTime.today() + relativedelta(days=-29)).date()}"/>
+    </function>
+    <!-- Biaya publikasi dibayar, edisi diterbitkan, lalu honor tim ditagihkan -->
+    <function model="jurnal.article" name="action_create_apc_invoice" uid="user_yuni" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_antrean'), ref('article_arsip'), ref('article_presensi'), ref('article_irigasi'), ref('article_pasar')]"/>
+    </function>
+    <function model="account.move" name="action_post" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="account.move" eval="obj().env['jurnal.article'].browse([obj().env.ref('jurnal_beranda.article_antrean').id, obj().env.ref('jurnal_beranda.article_arsip').id, obj().env.ref('jurnal_beranda.article_presensi').id, obj().env.ref('jurnal_beranda.article_irigasi').id, obj().env.ref('jurnal_beranda.article_pasar').id]).apc_move_id.ids"/>
+    </function>
+    <function model="account.payment.register" name="action_create_payments" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="account.move" eval="obj().env['account.payment.register'].with_context(active_model='account.move', active_ids=obj().env['jurnal.article'].browse([obj().env.ref('jurnal_beranda.article_antrean').id, obj().env.ref('jurnal_beranda.article_arsip').id, obj().env.ref('jurnal_beranda.article_presensi').id, obj().env.ref('jurnal_beranda.article_irigasi').id, obj().env.ref('jurnal_beranda.article_pasar').id]).apc_move_id.ids, allowed_company_ids=[obj().env.ref('jurnal_beranda.company_jurnal').id]).create({'group_payment': False}).ids"/>
+    </function>
+    <function model="jurnal.issue" name="action_publish" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('issue_jti_1')]"/>
+    </function>
+    <function model="jurnal.issue" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('issue_jti_1')]"/>
+        <value eval="{'published_on': (DateTime.today() + relativedelta(days=-24)).date()}"/>
+    </function>
+    <function model="jurnal.fee" name="action_create_bills" uid="user_yuni" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.fee" eval="obj().search([('state', '=', 'open')]).ids"/>
+    </function>
+    <!-- Edisi yang sedang dikerjakan: setiap naskah berada di tahap yang berbeda -->
+    <record id="partner_arga_wicaksana" model="res.partner">
+        <field name="name">Arga Wicaksana</field>
+        <field name="email">arga.wicaksana@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_nadya_kirana" model="res.partner">
+        <field name="name">Nadya Kirana</field>
+        <field name="email">nadya.kirana@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_sensor" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Integrasi Data Sensor dari Beberapa Merek dalam Satu Antarmuka</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">10</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-38)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_arga_wicaksana'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_nadya_kirana'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_bayu_ramadhan" model="res.partner">
+        <field name="name">Bayu Ramadhan</field>
+        <field name="email">bayu.ramadhan@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_citra_melati" model="res.partner">
+        <field name="name">Citra Melati</field>
+        <field name="email">citra.melati@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_eko_santosa" model="res.partner">
+        <field name="name">Eko Santosa</field>
+        <field name="email">eko.santosa@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_ruang" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Penjadwalan Ruang Kelas dengan Algoritma Genetika Sederhana</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">20</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-36)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_bayu_ramadhan'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_citra_melati'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False}), Command.create({'partner_id': ref('partner_eko_santosa'), 'sequence': 2, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_farah_nabila" model="res.partner">
+        <field name="name">Farah Nabila</field>
+        <field name="email">farah.nabila@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_iqbal_hakim" model="res.partner">
+        <field name="name">Iqbal Hakim</field>
+        <field name="email">iqbal.hakim@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_ulasan" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Pengelompokan Ulasan Pengguna Aplikasi Transportasi Kota</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">30</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-34)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_farah_nabila'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_iqbal_hakim'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_joko_prasetya" model="res.partner">
+        <field name="name">Joko Prasetya</field>
+        <field name="email">joko.prasetya@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_kartika_dewi" model="res.partner">
+        <field name="name">Kartika Dewi</field>
+        <field name="email">kartika.dewi@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_gudang" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Peramalan Kebutuhan Stok Gudang Kecil dari Data Penjualan Harian</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">40</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-32)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_joko_prasetya'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_kartika_dewi'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_oka_mahardika" model="res.partner">
+        <field name="name">Oka Mahardika</field>
+        <field name="email">oka.mahardika@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_putri_handayani" model="res.partner">
+        <field name="name">Putri Handayani</field>
+        <field name="email">putri.handayani@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_cadangan" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Strategi Pencadangan Basis Data untuk Usaha dengan Satu Server</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">50</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-30)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_oka_mahardika'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_putri_handayani'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_lukman_arif" model="res.partner">
+        <field name="name">Lukman Arif</field>
+        <field name="email">lukman.arif@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_maya_puspita" model="res.partner">
+        <field name="name">Maya Puspita</field>
+        <field name="email">maya.puspita@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_akses" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Evaluasi Aksesibilitas Situs Pemerintah Daerah bagi Pembaca Layar</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">60</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-28)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_lukman_arif'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_maya_puspita'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_teguh_wibisono" model="res.partner">
+        <field name="name">Teguh Wibisono</field>
+        <field name="email">teguh.wibisono@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_ayu_larasati" model="res.partner">
+        <field name="name">Ayu Larasati</field>
+        <field name="email">ayu.larasati@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_pesan" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Rancangan Notifikasi Layanan Desa melalui Pesan Singkat</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">70</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-14)).date()"/>
+        <field name="page_count">7</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_teguh_wibisono'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_ayu_larasati'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_vina_maharani" model="res.partner">
+        <field name="name">Vina Maharani</field>
+        <field name="email">vina.maharani@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_dodi_kurniawan" model="res.partner">
+        <field name="name">Dodi Kurniawan</field>
+        <field name="email">dodi.kurniawan@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_peta" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Peta Interaktif Fasilitas Kesehatan untuk Kecamatan</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">80</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-12)).date()"/>
+        <field name="page_count">9</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_vina_maharani'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_dodi_kurniawan'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+    </record>
+    <record id="partner_wahyu_nugraha" model="res.partner">
+        <field name="name">Wahyu Nugraha</field>
+        <field name="email">wahyu.nugraha@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_mutu" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Kerangka Penilaian Mutu Data pada Layanan Kependudukan</field>
+        <field name="journal_id" ref="journal_jti"/>
+        <field name="position">90</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-5)).date()"/>
+        <field name="page_count">6</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_wahyu_nugraha'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True})]"/>
+        <field name="issue_id" ref="issue_jti_2"/>
+        <field name="priority">1</field>
+    </record>
+    <function model="jurnal.issue" name="action_start" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('issue_jti_2')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_sensor')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_sensor')]"/>
+    </function>
+    <record id="galley_sensor_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/sensor.pdf"/>
+        <field name="pdf_name">sensor.pdf</field>
+        <field name="latex_log" type="base64" file="jurnal_beranda/demo/berkas/sensor.log"/>
+        <field name="latex_log_name">sensor.log</field>
+        <field name="article_id" ref="article_sensor"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_sensor_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_sensor_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_sensor_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_sensor_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_sensor').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-25)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-22)).date(), 'done_on': (DateTime.today() + relativedelta(days=-22)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_sensor').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-18)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-15)).date(), 'done_on': (DateTime.today() + relativedelta(days=-15)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_sensor').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-12)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-9)).date(), 'done_on': (DateTime.today() + relativedelta(days=-9)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_ruang')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_ruang')]"/>
+    </function>
+    <record id="galley_ruang_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/ruang.pdf"/>
+        <field name="pdf_name">ruang.pdf</field>
+        <field name="article_id" ref="article_ruang"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ruang_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ruang_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ruang_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_approve_for_author" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ruang_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_ruang').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-23)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-20)).date(), 'done_on': (DateTime.today() + relativedelta(days=-20)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_ruang').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-16)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-13)).date(), 'done_on': (DateTime.today() + relativedelta(days=-13)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_ruang').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-9)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-6)).date(), 'done_on': (DateTime.today() + relativedelta(days=-6)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_create_apc_invoice" uid="user_yuni" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_sensor')]"/>
+    </function>
+    <function model="account.move" name="action_post" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="account.move" eval="obj().env['jurnal.article'].browse([obj().env.ref('jurnal_beranda.article_sensor').id]).apc_move_id.ids"/>
+    </function>
+    <function model="account.payment.register" name="action_create_payments" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="account.move" eval="obj().env['account.payment.register'].with_context(active_model='account.move', active_ids=obj().env['jurnal.article'].browse([obj().env.ref('jurnal_beranda.article_sensor').id]).apc_move_id.ids, allowed_company_ids=[obj().env.ref('jurnal_beranda.company_jurnal').id]).create({'group_payment': False}).ids"/>
+    </function>
+    <function model="jurnal.article" name="action_create_apc_invoice" uid="user_yuni" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_ruang'), ref('article_ulasan')]"/>
+    </function>
+    <!-- Bersama penulis: satu sedang diisi koreksi, satu belum dijawab sampai lewat tenggat -->
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_ulasan')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_ulasan')]"/>
+    </function>
+    <record id="galley_ulasan_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/ulasan.pdf"/>
+        <field name="pdf_name">ulasan.pdf</field>
+        <field name="article_id" ref="article_ulasan"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ulasan_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ulasan_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_ulasan_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_ulasan').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-19)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-16)).date(), 'done_on': (DateTime.today() + relativedelta(days=-16)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_ulasan').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-6)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-3)).date(), 'done_on': (DateTime.today() + relativedelta(days=-3)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_ulasan').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-2)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=2)).date(), 'state': 'doing'}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_gudang')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_gudang')]"/>
+    </function>
+    <record id="galley_gudang_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/gudang.pdf"/>
+        <field name="pdf_name">gudang.pdf</field>
+        <field name="latex_log" type="base64" file="jurnal_beranda/demo/berkas/gudang.log"/>
+        <field name="latex_log_name">gudang.log</field>
+        <field name="article_id" ref="article_gudang"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_gudang_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_gudang_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_gudang_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_gudang').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-20)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-17)).date(), 'done_on': (DateTime.today() + relativedelta(days=-17)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_gudang').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-13)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-10)).date(), 'done_on': (DateTime.today() + relativedelta(days=-10)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_gudang').id), ('kind', '=', 'proof')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-9)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-2)).date()}"/>
+    </function>
+    <function model="jurnal.galley" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_gudang_1')]"/>
+        <value eval="{'sent_on': (DateTime.today() + relativedelta(days=-9)).date(), 'answer_due': (DateTime.today() + relativedelta(days=-4)).date()}"/>
+    </function>
+    <record id="mark_ulasan_1_1" model="jurnal.mark">
+        <field name="galley_id" ref="galley_ulasan_1"/>
+        <field name="page">1</field>
+        <field name="x">0.13</field>
+        <field name="y">0.19</field>
+        <field name="body">Nama penulis kedua kurang gelar pada catatan kaki, mohon disamakan dengan naskah akhir.</field>
+        <field name="partner_id" ref="partner_farah_nabila"/>
+    </record>
+    <record id="mark_ulasan_1_2" model="jurnal.mark">
+        <field name="galley_id" ref="galley_ulasan_1"/>
+        <field name="page">2</field>
+        <field name="x">0.62</field>
+        <field name="y">0.3</field>
+        <field name="body">Label pada gambar terlalu kecil saat dicetak.</field>
+        <field name="partner_id" ref="partner_farah_nabila"/>
+    </record>
+    <record id="mark_ulasan_1_3" model="jurnal.mark">
+        <field name="galley_id" ref="galley_ulasan_1"/>
+        <field name="page">4</field>
+        <field name="x">0.3</field>
+        <field name="y">0.52</field>
+        <field name="body">Persamaan ini seharusnya bernomor (2).</field>
+        <field name="partner_id" ref="partner_farah_nabila"/>
+    </record>
+    <!-- Kembali ke layout karena penulis meminta perbaikan -->
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_cadangan')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_cadangan')]"/>
+    </function>
+    <record id="galley_cadangan_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/cadangan.pdf"/>
+        <field name="pdf_name">cadangan.pdf</field>
+        <field name="article_id" ref="article_cadangan"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_cadangan_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_check_all" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_cadangan_1')]"/>
+    </function>
+    <function model="jurnal.galley" name="action_send" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_cadangan_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_cadangan').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-17)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-14)).date(), 'done_on': (DateTime.today() + relativedelta(days=-14)).date()}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_cadangan').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-11)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-8)).date(), 'done_on': (DateTime.today() + relativedelta(days=-8)).date()}"/>
+    </function>
+    <record id="mark_cadangan_1_1" model="jurnal.mark">
+        <field name="galley_id" ref="galley_cadangan_1"/>
+        <field name="page">1</field>
+        <field name="x">0.12</field>
+        <field name="y">0.24</field>
+        <field name="body">Tahun pada kata kunci belum sesuai.</field>
+        <field name="partner_id" ref="partner_oka_mahardika"/>
+    </record>
+    <record id="mark_cadangan_1_2" model="jurnal.mark">
+        <field name="galley_id" ref="galley_cadangan_1"/>
+        <field name="page">3</field>
+        <field name="x">0.55</field>
+        <field name="y">0.12</field>
+        <field name="body">Urutan kotak pada bagan terbalik: Pemeriksaan seharusnya sebelum Masukan.</field>
+        <field name="partner_id" ref="partner_oka_mahardika"/>
+    </record>
+    <record id="mark_cadangan_1_3" model="jurnal.mark">
+        <field name="galley_id" ref="galley_cadangan_1"/>
+        <field name="page">5</field>
+        <field name="x">0.14</field>
+        <field name="y">0.42</field>
+        <field name="body">Rujukan kedua kurang nomor halaman.</field>
+        <field name="partner_id" ref="partner_oka_mahardika"/>
+    </record>
+    <function model="jurnal.article" name="write" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_cadangan')]"/>
+        <value eval="{'stage': 'layout'}"/>
+    </function>
+    <function model="jurnal.mark" name="action_fixed" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('mark_cadangan_1_1')]"/>
+    </function>
+    <!-- Bukti cetak yang gagal pemeriksaan otomatis -->
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_akses')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_akses')]"/>
+    </function>
+    <record id="galley_akses_1" model="jurnal.galley" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="pdf" type="base64" file="jurnal_beranda/demo/berkas/akses-rusak.pdf"/>
+        <field name="pdf_name">akses-rusak.pdf</field>
+        <field name="latex_log" type="base64" file="jurnal_beranda/demo/berkas/akses-rusak.log"/>
+        <field name="latex_log_name">akses-rusak.log</field>
+        <field name="article_id" ref="article_akses"/>
+    </record>
+    <function model="jurnal.galley" name="action_run_checks" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('galley_akses_1')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_akses').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-12)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-9)).date(), 'done_on': (DateTime.today() + relativedelta(days=-9)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_pesan')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_peta')]"/>
+    </function>
+    <!-- Jurnal kedua, tanpa biaya publikasi -->
+    <record id="partner_ratih_wulandari" model="res.partner">
+        <field name="name">Ratih Wulandari</field>
+        <field name="email">ratih.wulandari@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_surya_atmaja" model="res.partner">
+        <field name="name">Surya Atmaja</field>
+        <field name="email">surya.atmaja@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_koperasi" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Kesiapan Koperasi Simpan Pinjam dalam Pencatatan Digital</field>
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="position">10</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-20)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_ratih_wulandari'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_surya_atmaja'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jek_1"/>
+    </record>
+    <record id="partner_nanda_pratiwi" model="res.partner">
+        <field name="name">Nanda Pratiwi</field>
+        <field name="email">nanda.pratiwi@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_reza_firmansyah" model="res.partner">
+        <field name="name">Reza Firmansyah</field>
+        <field name="email">reza.firmansyah@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_warung" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Pola Belanja Warung Kelontong di Tiga Kecamatan</field>
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="position">20</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-15)).date()"/>
+        <field name="page_count">10</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_nanda_pratiwi'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_reza_firmansyah'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jek_1"/>
+    </record>
+    <record id="partner_agus_setiawan" model="res.partner">
+        <field name="name">Agus Setiawan</field>
+        <field name="email">agus.setiawan@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="partner_melati_kusumo" model="res.partner">
+        <field name="name">Melati Kusumo</field>
+        <field name="email">melati.kusumo@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_kopi" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Rantai Pasok Kopi Rakyat dari Kebun ke Kedai</field>
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="position">30</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-11)).date()"/>
+        <field name="page_count">12</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_agus_setiawan'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True}), Command.create({'partner_id': ref('partner_melati_kusumo'), 'sequence': 1, 'affiliation': 'Universitas Arunika', 'is_corresponding': False})]"/>
+        <field name="issue_id" ref="issue_jek_1"/>
+    </record>
+    <record id="partner_tri_astuti" model="res.partner">
+        <field name="name">Tri Astuti</field>
+        <field name="email">tri.astuti@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="article_kerajinan" model="jurnal.article" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <field name="name">Penetapan Harga Produk Kerajinan Bambu</field>
+        <field name="journal_id" ref="journal_jek"/>
+        <field name="position">40</field>
+        <field name="accepted_on" eval="(DateTime.today() + relativedelta(days=-3)).date()"/>
+        <field name="page_count">8</field>
+        <field name="author_ids" eval="[Command.create({'partner_id': ref('partner_tri_astuti'), 'sequence': 0, 'affiliation': 'Universitas Arunika', 'is_corresponding': True})]"/>
+    </record>
+    <function model="jurnal.issue" name="action_start" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('issue_jek_1')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_koperasi')]"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_koperasi')]"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_koperasi').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'date_start': (DateTime.today() + relativedelta(days=-9)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-6)).date(), 'done_on': (DateTime.today() + relativedelta(days=-6)).date()}"/>
+    </function>
+    <function model="jurnal.article" name="action_next_stage" uid="user_nadia" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value eval="[ref('article_warung')]"/>
+    </function>
+    <!-- Pekerjaan yang sedang berjalan, satu di antaranya terlambat -->
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_cadangan').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'user_id': ref('user_raka'), 'date_start': (DateTime.today() + relativedelta(days=-1)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=1)).date(), 'state': 'doing'}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_akses').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'user_id': ref('user_sekar'), 'date_start': (DateTime.today() + relativedelta(days=-3)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=-1)).date(), 'state': 'doing'}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_koperasi').id), ('kind', '=', 'layout')], order='id desc', limit=1).ids"/>
+        <value eval="{'user_id': ref('user_raka'), 'date_start': (DateTime.today() + relativedelta(days=2)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=5)).date(), 'state': 'todo'}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_pesan').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'user_id': ref('user_bima'), 'date_start': (DateTime.today() + relativedelta(days=-1)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=1)).date(), 'state': 'doing'}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_peta').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'user_id': ref('user_tania'), 'date_start': (DateTime.today() + relativedelta(days=1)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=5)).date(), 'state': 'todo'}"/>
+    </function>
+    <function model="jurnal.job" name="write" context="{'allowed_company_ids': [ref('company_jurnal')]}">
+        <value model="jurnal.job" eval="obj().search([('article_id', '=', obj().env.ref('jurnal_beranda.article_warung').id), ('kind', '=', 'copyedit')], order='id desc', limit=1).ids"/>
+        <value eval="{'user_id': ref('user_bima'), 'date_start': (DateTime.today() + relativedelta(days=2)).date(), 'date_deadline': (DateTime.today() + relativedelta(days=5)).date(), 'state': 'todo'}"/>
+    </function>
+    <!-- Honor mitra bestari dicatat manual -->
+    <record id="partner_dr_gilang_raharja" model="res.partner">
+        <field name="name">Dr. Gilang Raharja</field>
+        <field name="email">dr.gilang.raharja@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="fee_review_1" model="jurnal.fee">
+        <field name="partner_id" ref="partner_dr_gilang_raharja"/>
+        <field name="article_id" ref="article_sensor"/>
+        <field name="kind">review</field>
+    </record>
+    <record id="partner_dr_intan_permatasari" model="res.partner">
+        <field name="name">Dr. Intan Permatasari</field>
+        <field name="email">dr.intan.permatasari@penulis.example.com</field>
+        <field name="lang" model="res.lang" eval="'id_ID' if obj().search_count([('code', '=', 'id_ID')]) else 'en_US'"/>
+    </record>
+    <record id="fee_review_2" model="jurnal.fee">
+        <field name="partner_id" ref="partner_dr_intan_permatasari"/>
+        <field name="article_id" ref="article_ruang"/>
+        <field name="kind">review</field>
+    </record>
+    <!-- Akun portal untuk penulis naskah yang sedang menunggu persetujuan -->
+    <record id="user_penulis" model="res.users">
+        <field name="partner_id" ref="partner_farah_nabila"/>
+        <field name="login">penulis</field>
+        <field name="password">penulis</field>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="company_ids" eval="[Command.set([ref('company_jurnal')])]"/>
+        <field name="company_id" ref="company_jurnal"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_portal')])]"/>
+    </record>
+</odoo>
