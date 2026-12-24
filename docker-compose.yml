@@ -1,0 +1,39 @@
+# Lingkungan lokal: PostgreSQL + Odoo 19 dengan semua modul di repo ini.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di file .env}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+    # Hanya bisa dibuka dari komputer ini. Untuk server sungguhan lihat docs/DEPLOYMENT.md
+    ports:
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./jurnal_base:/mnt/extra-addons/jurnal_base:ro
+      - ./jurnal_produksi:/mnt/extra-addons/jurnal_produksi:ro
+      - ./jurnal_portal_penulis:/mnt/extra-addons/jurnal_portal_penulis:ro
+      - ./jurnal_keuangan:/mnt/extra-addons/jurnal_keuangan:ro
+      - ./jurnal_ojs:/mnt/extra-addons/jurnal_ojs:ro
+      - ./jurnal_beranda:/mnt/extra-addons/jurnal_beranda:ro
+
+volumes:
+  db-data:
+  odoo-data:

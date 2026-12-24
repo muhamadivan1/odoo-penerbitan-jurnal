@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      # C8101 dan C8112 adalah aturan khusus repo komunitas OCA
+      - run: pylint --load-plugins=pylint_odoo --disable=all --enable=odoolint --disable=C8101,C8112 jurnal_*
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo # hanya untuk database sementara di CI
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U odoo" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: addons
+      # Odoo dijalankan dari kode sumber resmi, supaya tes memakai versi 19.0 terbaru
+      - uses: actions/checkout@v4
+        with:
+          repository: odoo/odoo
+          ref: "19.0"
+          path: odoo
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: odoo/requirements.txt
+      - name: Pasang kebutuhan Odoo
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libldap2-dev libsasl2-dev libpq-dev
+          pip install -r odoo/requirements.txt websocket-client
+      - name: Pasang modul dan jalankan tes
+        run: |
+          python odoo/odoo-bin \
+            --addons-path=odoo/addons,odoo/odoo/addons,addons \
+            --db_host=localhost --db_user=odoo --db_password=odoo \
+            -d tes -i jurnal_beranda --with-demo \
+            --test-tags /jurnal_base,/jurnal_produksi,/jurnal_portal_penulis,/jurnal_keuangan,/jurnal_ojs,/jurnal_beranda --stop-after-init 2>&1 | tee odoo.log
+          # Data contoh yang gagal dimuat hanya menjadi peringatan di Odoo, di sini dianggap gagal
+          if grep -q "demo data failed to install" odoo.log; then exit 1; fi
+          grep -q "0 failed, 0 error(s) of" odoo.log
