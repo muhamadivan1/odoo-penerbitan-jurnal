@@ -1,0 +1,272 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid ", which is too late."
+msgstr ", melewati tanggal terbit."
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Accepted"
+msgstr "Diterima"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Articles"
+msgstr "Naskah"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "At this pace it will be ready on"
+msgstr "Dengan laju saat ini, siap pada"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Author Proof"
+msgstr "Bukti Cetak"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Copyediting"
+msgstr "Penyuntingan"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Every article is ready."
+msgstr "Semua naskah sudah siap."
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Flatplan"
+msgstr "Susunan Halaman"
+
+#. module: jurnal_beranda
+#: model:ir.ui.menu,name:jurnal_beranda.menu_jurnal_home
+msgid "Home"
+msgstr "Beranda"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Issue"
+msgstr "Edisi"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Issues"
+msgstr "Edisi"
+
+#. module: jurnal_beranda
+#: model:ir.model,name:jurnal_beranda.model_jurnal_home
+msgid "Journal Home"
+msgstr "Beranda Jurnal"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+#: model:ir.actions.client,name:jurnal_beranda.action_jurnal_home
+msgid "Journals"
+msgstr "Jurnal"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Late"
+msgstr "Terlambat"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Layout"
+msgstr "Layout"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "My Work"
+msgstr "Pekerjaan Saya"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Needs attention"
+msgstr "Perlu perhatian"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "No finished work in the last eight weeks."
+msgstr "Belum ada pekerjaan selesai dalam delapan minggu terakhir."
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Nothing is waiting for you."
+msgstr "Tidak ada yang menunggu Anda."
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "On your desk"
+msgstr "Di meja Anda"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Open Issues"
+msgstr "Buka Daftar Edisi"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Open Timeline"
+msgstr "Buka Linimasa"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Pages finished per week"
+msgstr "Halaman selesai per minggu"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Pick a publication date and place accepted articles in it."
+msgstr "Tentukan tanggal terbit, lalu tempatkan naskah yang diterima."
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Plan your next issue"
+msgstr "Rencanakan edisi berikutnya"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Proofreading"
+msgstr "Proofreading"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Proofs"
+msgstr "Bukti Cetak"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Publication Fees"
+msgstr "Biaya Publikasi"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Publishes"
+msgstr "Terbit"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Ready"
+msgstr "Siap Terbit"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Screens"
+msgstr "Layar"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Start"
+msgstr "Mulai"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Team Fees"
+msgstr "Honor Tim"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Team Timeline"
+msgstr "Linimasa Tim"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Work waiting per person"
+msgstr "Antrean kerja per orang"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "articles with author corrections"
+msgstr "naskah dengan koreksi penulis"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "articles without an issue"
+msgstr "naskah tanpa edisi"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "days"
+msgstr "hari"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "jobs past their deadline"
+msgstr "pekerjaan lewat tenggat"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "jobs without a person"
+msgstr "pekerjaan tanpa pelaksana"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "nearly finished articles with an unpaid fee"
+msgstr "naskah hampir selesai dengan biaya belum lunas"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "pages"
+msgstr "halaman"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "proofs without an answer from the author"
+msgstr "bukti cetak belum dijawab penulis"

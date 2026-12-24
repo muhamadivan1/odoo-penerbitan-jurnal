@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jurnal_beranda.Home">
+        <Layout display="{ controlPanel: false }" className="'o_jurnal_home'">
+            <t t-set="data" t-value="state.data"/>
+            <section t-if="data.issue" class="o_next">
+                <t t-set="issue" t-value="data.issue"/>
+                <button t-attf-class="o_next_cover o_jurnal_ink_{{ issue.color }}" t-on-click="openFlatplan" t-attf-aria-label="Open the flatplan of {{ issue.name }}">
+                    <span class="o_cover_code" t-esc="issue.code"/>
+                    <span class="o_cover_number"><t t-esc="issue.volume"/>.<t t-esc="issue.number"/></span>
+                    <span class="o_cover_theme" t-esc="issue.theme"/>
+                </button>
+                <div class="o_next_body">
+                    <div class="o_next_head">
+                        <h1><t t-esc="issue.journal"/></h1>
+                        <select t-if="data.issues.length > 1" class="form-select" aria-label="Issue" t-on-change="(ev) => this.load(parseInt(ev.target.value))">
+                            <option t-foreach="data.issues" t-as="item" t-key="item.id" t-att-value="item.id" t-att-selected="item.id === issue.id" t-esc="item.name"/>
+                        </select>
+                    </div>
+                    <p class="o_next_line">
+                        Publishes <strong><t t-esc="date(issue.planned_date)"/></strong>, <t t-esc="relative(issue.days_left)"/>.
+                        <t t-if="issue.forecast_date">
+                            <span t-if="issue.at_risk" class="o_risk">At this pace it will be ready on <t t-esc="date(issue.forecast_date)"/>, which is too late.</span>
+                            <span t-else="" class="o_safe">At this pace it will be ready on <t t-esc="date(issue.forecast_date)"/>.</span>
+                        </t>
+                        <span t-elif="issue.count" class="o_safe">Every article is ready.</span>
+                    </p>
+                    <div class="o_ribbon">
+                        <button t-foreach="ribbon" t-as="article" t-key="article.id" class="o_ribbon_article" t-attf-style="--stage: var(--jurnal-{{ article.stage }})" t-attf-title="{{ article.code }} {{ article.name }}" t-on-click="() => this.openArticle(article.id)">
+                            <span class="o_ribbon_sheets"><i t-foreach="article.sheets" t-as="sheet" t-key="sheet"/></span>
+                            <span class="o_ribbon_code" t-esc="article.code"/>
+                            <span t-if="article.late" class="o_ribbon_late">Late</span>
+                        </button>
+                    </div>
+                    <ul class="o_stage_key">
+                        <li t-foreach="stageCounts" t-as="item" t-key="item.stage" t-attf-style="--stage: var(--jurnal-{{ item.stage }})"><t t-esc="item.label"/> <strong t-esc="item.count"/></li>
+                        <li class="o_key_total"><t t-esc="issue.pages"/> pages</li>
+                    </ul>
+                </div>
+            </section>
+            <section t-else="" class="o_next o_next_none">
+                <div><h1>Plan your next issue</h1><p>Pick a publication date and place accepted articles in it.</p>
+                <button class="btn btn-primary" t-on-click="() => this.openApp(apps[2])">Open Issues</button></div>
+            </section>
+
+            <div class="o_home_columns">
+                <nav class="o_launcher" aria-label="Screens">
+                    <button t-foreach="visibleApps" t-as="app" t-key="app.key" class="o_launch" t-on-click="() => this.openApp(app)">
+                        <span class="o_launch_icon">
+                            <img t-attf-src="/jurnal_beranda/static/img/{{ app.key }}.svg" alt=""/>
+                            <span t-if="data.counts[app.key]" class="o_launch_count" t-esc="data.counts[app.key]"/>
+                        </span>
+                        <span t-esc="app.name"/>
+                    </button>
+                </nav>
+
+                <!-- Redaktur tanpa pekerjaan sendiri lebih butuh melihat beban timnya -->
+                <section t-if="data.team.length and !data.jobs.length" class="o_desk">
+                    <div class="o_desk_head"><h2>Work waiting per person</h2><button class="btn btn-link p-0" t-on-click="() => this.openApp(apps[4])">Open Timeline</button></div>
+                    <div t-foreach="data.team" t-as="person" t-key="person.id" class="o_team_row">
+                        <img t-attf-src="/web/image/res.users/{{ person.id }}/avatar_128" alt=""/>
+                        <span class="text-truncate" t-esc="person.name"/>
+                        <span class="o_team_bar"><i t-attf-style="width: {{ person.days / longestQueue * 100 }}%"/></span>
+                        <span><t t-esc="number(person.days)"/> days</span>
+                    </div>
+                </section>
+                <section t-else="" class="o_desk">
+                    <h2>On your desk</h2>
+                    <p t-if="!data.jobs.length" class="text-muted">Nothing is waiting for you.</p>
+                    <ul>
+                        <li t-foreach="data.jobs" t-as="job" t-key="job.id" t-attf-class="o_kind_{{ job.kind }}">
+                            <button class="o_desk_title" t-on-click="() => this.openArticle(job.article_id)">
+                                <strong t-esc="job.title"/>
+                                <span><t t-esc="kindLabels[job.kind]"/> <t t-esc="job.code"/>, <t t-esc="job.pages"/> pages</span>
+                            </button>
+                            <span class="o_desk_due" t-att-class="{ o_risk: job.days_left &lt; 0 }" t-esc="relative(job.days_left)"/>
+                            <button t-if="job.state === 'todo'" class="btn btn-sm btn-primary" t-on-click="() => this.startJob(job)">Start</button>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="o_attention" t-if="data.alerts.length">
+                    <h2>Needs attention</h2>
+                    <button t-foreach="data.alerts" t-as="alert" t-key="alert.key" class="o_alert_row" t-on-click="() => this.openAlert(alert)"><strong t-esc="alert.count"/><span t-esc="alertText[alert.key]"/></button>
+                </section>
+
+                <section class="o_output">
+                    <h2>Pages finished per week</h2>
+                    <div t-if="finishedPages" class="o_output_chart"><canvas t-ref="chart" role="img" aria-label="Pages finished per week"/></div>
+                    <p t-else="" class="text-muted">No finished work in the last eight weeks.</p>
+                </section>
+            </div>
+        </Layout>
+    </t>
+</templates>

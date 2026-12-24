@@ -1,0 +1,271 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid ", which is too late."
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Accepted"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Articles"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "At this pace it will be ready on"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Author Proof"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Copyediting"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Every article is ready."
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Flatplan"
+msgstr ""
+
+#. module: jurnal_beranda
+#: model:ir.ui.menu,name:jurnal_beranda.menu_jurnal_home
+msgid "Home"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Issue"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Issues"
+msgstr ""
+
+#. module: jurnal_beranda
+#: model:ir.model,name:jurnal_beranda.model_jurnal_home
+msgid "Journal Home"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+#: model:ir.actions.client,name:jurnal_beranda.action_jurnal_home
+msgid "Journals"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Late"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Layout"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "My Work"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Needs attention"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "No finished work in the last eight weeks."
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Nothing is waiting for you."
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "On your desk"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Open Issues"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Open Timeline"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Pages finished per week"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Pick a publication date and place accepted articles in it."
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Plan your next issue"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Proofreading"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Proofs"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Publication Fees"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Publishes"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Ready"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Screens"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Start"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Team Fees"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "Team Timeline"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "Work waiting per person"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "articles with author corrections"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "articles without an issue"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "days"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "jobs past their deadline"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "jobs without a person"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "nearly finished articles with an unpaid fee"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.xml:0
+msgid "pages"
+msgstr ""
+
+#. module: jurnal_beranda
+#. odoo-javascript
+#: code:addons/jurnal_beranda/static/src/home.js:0
+msgid "proofs without an answer from the author"
+msgstr ""
