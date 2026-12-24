@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_jurnal_article" model="ir.sequence">
+        <field name="name">Journal Article</field>
+        <field name="code">jurnal.article</field>
+        <field name="prefix">NAS-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

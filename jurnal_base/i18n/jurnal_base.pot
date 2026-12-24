@@ -1,0 +1,766 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 00:00+0000\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "%(article)s cannot go from %(old)s to %(new)s."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "%s belongs to another journal."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "%s has no articles yet."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "%s is already published."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_journal.py:0
+msgid "%s is not a valid ISSN. Check the last digit."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "%s is published. Publish a correction instead of changing it."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_kanban
+msgid "<i class=\"fa fa-file-o me-1\" role=\"img\" aria-label=\"Pages\"/>"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "A DOI looks like 10.12345/jti.v8i1.120, without https://doi.org/."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_journal.py:0
+msgid "A DOI prefix looks like 10.12345."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "A new article always starts as Accepted."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "A published issue cannot be opened again. Readers may already cite it."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__abstract
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Abstract"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__accepted
+msgid "Accepted"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__accepted_on
+msgid "Accepted On"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__active
+msgid "Active"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__active_article_count
+msgid "Active Article Count"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.actions.act_window,help:jurnal_base.action_jurnal_article
+msgid "Add an accepted article here, or bring them in from OJS."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.actions.act_window,help:jurnal_base.action_jurnal_journal
+msgid "Add your first journal"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__affiliation
+msgid "Affiliation"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.constraint,message:jurnal_base.constraint_jurnal_article_page_count_positive
+msgid "An article has at least one page."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_journal_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model,name:jurnal_base.model_jurnal_article
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__article_id
+msgid "Article"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model,name:jurnal_base.model_jurnal_article_author
+msgid "Article Author"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__article_count
+msgid "Article Count"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.actions.act_window,name:jurnal_base.action_jurnal_article
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__article_ids
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__article_ids
+#: model:ir.ui.menu,name:jurnal_base.menu_jurnal_article
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_form
+msgid "Articles"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "Articles are published together with their issue."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__partner_id
+msgid "Author"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__author_names
+msgid "Author Names"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__proof
+msgid "Author Proof"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__author_ids
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Authors"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__section__case
+msgid "Case Study"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__citation
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Citation"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__color
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__color
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__color
+msgid "Color"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.ui.menu,name:jurnal_base.menu_jurnal_config
+msgid "Configuration"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_issue__start_page
+msgid ""
+"Continue from the previous issue if page numbers run through the volume."
+msgstr ""
+
+#. module: jurnal_base
+#: model:res.groups,comment:jurnal_base.group_jurnal_user
+msgid ""
+"Copy editors, layout editors and proofreaders. They work on articles and "
+"finish their own jobs."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__copyedit
+msgid "Copyediting"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__is_corresponding
+msgid "Corresponding"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__corresponding_id
+msgid "Corresponding Author"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__doi
+msgid "DOI"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__doi_prefix
+msgid "DOI Prefix"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__section__editorial
+msgid "Editorial"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__email
+msgid "Email"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__email_cc
+msgid "Email cc"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__language__en
+msgid "English"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_journal__start_on_right
+msgid ""
+"Every article starts on an odd page. A blank page is added before it when "
+"needed."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Filled in when the article is ready"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__first_page
+msgid "First Page"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Generate"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_journal__doi_prefix
+msgid "Given by the DOI registration agency, for example 10.12345."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_issue__state__production
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_journal_view_form
+msgid "In Production"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__language__id
+msgid "Indonesian"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__issue_id
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+msgid "Issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.actions.act_window,name:jurnal_base.action_jurnal_issue
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__issue_ids
+#: model:ir.ui.menu,name:jurnal_base.menu_jurnal_issue
+msgid "Issues"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model,name:jurnal_base.model_jurnal_journal
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__journal_id
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__journal_id
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_search
+msgid "Journal"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model,name:jurnal_base.model_jurnal_issue
+msgid "Journal Issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model:res.groups.privilege,name:jurnal_base.privilege_jurnal
+msgid "Journal Publishing"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.actions.act_window,name:jurnal_base.action_jurnal_journal
+#: model:ir.ui.menu,name:jurnal_base.menu_jurnal_journal
+#: model:ir.ui.menu,name:jurnal_base.menu_jurnal_root
+msgid "Journals"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__keywords
+msgid "Keywords"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__language
+msgid "Language"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__last_page
+msgid "Last Page"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__layout
+msgid "Layout"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__editor_id
+#: model:res.groups,name:jurnal_base.group_jurnal_manager
+msgid "Managing Editor"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "Move the articles to another issue before deleting this one."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__name
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__name
+msgid "Name"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_journal_view_form
+msgid "Name of the journal"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__next_issue_id
+msgid "Next Issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_journal_view_kanban
+msgid "Next:"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.actions.act_window,help:jurnal_base.action_jurnal_article
+msgid "No articles in production"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__priority__0
+msgid "Normal"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_search
+msgid "Not Published"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__code
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__number
+msgid "Number"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__orcid
+msgid "ORCID"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_issue__theme
+msgid "Only for a special issue."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "Only new or withdrawn articles can be deleted."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "Only the managing editor can change the content of an issue."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "Only the managing editor can publish an issue."
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_article.py:0
+msgid "Only the managing editor can withdraw or restore an article."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__position
+msgid "Order in Issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__page_count
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__page_total
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_kanban
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_list
+msgid "Pages"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.actions.act_window,help:jurnal_base.action_jurnal_issue
+msgid "Pick a publication date, then place accepted articles in it."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.actions.act_window,help:jurnal_base.action_jurnal_issue
+msgid "Plan the first issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_issue__state__planned
+msgid "Planned"
+msgstr ""
+
+#. module: jurnal_base
+#: model:res.groups,comment:jurnal_base.group_jurnal_manager
+msgid "Plans issues, divides the work and publishes."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__priority
+msgid "Priority"
+msgstr ""
+
+#. module: jurnal_base
+#: model:res.groups,name:jurnal_base.group_jurnal_user
+msgid "Production Staff"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__progress
+msgid "Progress"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__planned_date
+msgid "Publication Date"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_form
+msgid "Publish Issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_form
+msgid "Publish this issue? Page numbers and DOIs become final."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__published
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_issue__state__published
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_search
+msgid "Published"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__published_on
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__published_on
+msgid "Published On"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "Published with %(articles)s articles, %(pages)s pages."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__company_id
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__company_id
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__company_id
+msgid "Publisher"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__ready
+msgid "Ready"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__ready_count
+msgid "Ready Count"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__section__research
+msgid "Research Article"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Restore"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__section__review
+msgid "Review Article"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__section
+msgid "Section"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_article__keywords
+msgid "Separate with commas."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article_author__sequence
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_journal_view_kanban
+msgid "Settings"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__journal_code
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__code
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__code
+msgid "Short Name"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "Somebody else changed this issue. Reload the page and try again."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__stage
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+msgid "Stage"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__start_on_right
+msgid "Start Articles on the Right"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__start_page
+msgid "Start Page"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_form
+msgid "Start Production"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__state
+msgid "State"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_search
+msgid "Status"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_form
+msgid "Table of Contents"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid "The numbering of a published issue is final."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.constraint,message:jurnal_base.constraint_jurnal_journal_code_unique
+msgid "The short name of a journal must be unique."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__theme
+msgid "Theme"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_form
+msgid "Theme of a special issue"
+msgstr ""
+
+#. module: jurnal_base
+#. odoo-python
+#: code:addons/jurnal_base/models/jurnal_issue.py:0
+msgid ""
+"These articles are not ready yet:\n"
+"%s"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.constraint,message:jurnal_base.constraint_jurnal_article_doi_unique
+msgid "This DOI is already used by another article."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.constraint,message:jurnal_base.constraint_jurnal_article_author_author_unique
+msgid "This author is already listed."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.constraint,message:jurnal_base.constraint_jurnal_issue_volume_number_unique
+msgid "This journal already has an issue with that volume and number."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_article__name
+msgid "Title"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Title of the article"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__priority__1
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+msgid "Urgent"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_article__journal_code
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_issue__code
+#: model:ir.model.fields,help:jurnal_base.field_jurnal_journal__code
+msgid "Used in article numbers and DOIs, for example JTI."
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__volume
+msgid "Volume"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.constraint,message:jurnal_base.constraint_jurnal_issue_numbers_positive
+msgid "Volume, number and first page must be at least 1."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Withdraw"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "Withdraw this article from production?"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields.selection,name:jurnal_base.selection__jurnal_article__stage__withdrawn
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+msgid "Withdrawn"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_search
+msgid "Without Issue"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_issue__year
+msgid "Year"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_kanban
+msgid "articles"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__issn_online
+msgid "e-ISSN"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_journal_view_kanban
+msgid "in production"
+msgstr ""
+
+#. module: jurnal_base
+#: model:ir.model.fields,field_description:jurnal_base.field_jurnal_journal__issn_print
+msgid "p-ISSN"
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_article_view_form
+msgid "p."
+msgstr ""
+
+#. module: jurnal_base
+#: model_terms:ir.ui.view,arch_db:jurnal_base.jurnal_issue_view_kanban
+msgid "pages"
+msgstr ""

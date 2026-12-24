@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_article_view_kanban" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="arch" type="xml">
+            <!-- Kartu boleh diseret. Syarat pindah tahap diperiksa di write(), dan kartu kembali bila ditolak -->
+            <kanban default_group_by="stage" group_create="0" quick_create="0" highlight_color="color" sample="1" class="o_jurnal_board">
+                <!-- Wajib ditulis. Kalau tidak, Odoo menambahkannya sendiri sebagai readonly dan kartu tidak bisa pindah kolom -->
+                <field name="stage"/>
+                <field name="last_page"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2 text-muted small">
+                            <field name="code"/>
+                            <field name="journal_code" class="ms-auto fw-bold"/>
+                        </div>
+                        <field name="name" class="fw-bold o_jurnal_title"/>
+                        <field name="author_names" class="text-muted small text-truncate"/>
+                        <div name="extra"/>
+                        <footer class="pt-1">
+                            <field name="priority" widget="priority"/>
+                            <span class="ms-2 text-muted small" title="Pages"><i class="fa fa-file-o me-1" role="img" aria-label="Pages"/><field name="page_count"/></span>
+                            <div class="d-flex ms-auto align-items-center" name="people">
+                                <field name="activity_ids" widget="kanban_activity" class="me-2"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="jurnal_article_view_list" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" decoration-muted="stage == 'withdrawn'">
+                <field name="code" decoration-bf="1"/>
+                <field name="name"/>
+                <field name="author_names"/>
+                <field name="journal_id" optional="show"/>
+                <field name="issue_id" optional="show"/>
+                <field name="page_count" sum="Pages"/>
+                <field name="first_page" optional="hide"/>
+                <field name="last_page" optional="hide"/>
+                <field name="accepted_on" optional="hide"/>
+                <field name="doi" optional="hide"/>
+                <field name="stage" widget="badge" decoration-info="stage in ('accepted', 'copyedit')" decoration-primary="stage == 'layout'" decoration-warning="stage == 'proof'" decoration-success="stage in ('ready', 'published')"/>
+            </list>
+        </field>
+    </record>
+    <record id="jurnal_article_view_form" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_withdraw" type="object" string="Withdraw" invisible="stage in ('published', 'withdrawn')" groups="jurnal_base.group_jurnal_manager" confirm="Withdraw this article from production?"/>
+                    <button name="action_restore" type="object" string="Restore" invisible="stage != 'withdrawn'" groups="jurnal_base.group_jurnal_manager"/>
+                    <field name="stage" widget="statusbar" statusbar_visible="accepted,copyedit,layout,proof,ready,published" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Withdrawn" bg_color="text-bg-danger" invisible="stage != 'withdrawn'"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="code"/></span>
+                        <h1 class="d-flex"><field name="priority" widget="priority" class="me-3"/><field name="name" class="flex-grow-1" placeholder="Title of the article" options="{'line_breaks': False}" widget="text"/></h1>
+                    </div>
+                    <group>
+                        <group name="placement">
+                            <field name="journal_id" options="{'no_create': True}"/>
+                            <field name="issue_id" options="{'no_create': True}" domain="[('journal_id', '=', journal_id), ('state', '!=', 'published')]"/>
+                            <field name="section"/>
+                            <field name="language"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group name="numbers">
+                            <label for="page_count"/>
+                            <div class="d-flex align-items-baseline gap-2">
+                                <field name="page_count" class="oe_inline"/>
+                                <span class="text-muted" invisible="not first_page">p. <field name="first_page" class="oe_inline"/>–<field name="last_page" class="oe_inline"/></span>
+                            </div>
+                            <label for="doi"/>
+                            <div class="d-flex">
+                                <field name="doi" placeholder="Filled in when the article is ready"/>
+                                <button name="action_generate_doi" type="object" string="Generate" class="btn-link py-0" invisible="doi or not issue_id"/>
+                            </div>
+                            <field name="accepted_on"/>
+                            <field name="published_on" invisible="not published_on"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Authors" name="authors">
+                            <field name="author_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="partner_id"/>
+                                    <field name="email"/>
+                                    <field name="affiliation"/>
+                                    <field name="orcid" optional="hide"/>
+                                    <field name="is_corresponding"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Abstract" name="abstract">
+                            <group><field name="keywords"/></group>
+                            <field name="abstract" placeholder="Abstract"/>
+                        </page>
+                        <page string="Citation" name="citation"><field name="citation" widget="CopyClipboardText" readonly="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="jurnal_article_view_search" model="ir.ui.view">
+        <field name="model">jurnal.article</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="author_names"/>
+                <field name="journal_id"/>
+                <field name="issue_id"/>
+                <field name="doi"/>
+                <filter string="In Production" name="open" domain="[('stage', 'not in', ('published', 'withdrawn'))]"/>
+                <filter string="Without Issue" name="no_issue" domain="[('issue_id', '=', False), ('stage', '!=', 'withdrawn')]"/>
+                <filter string="Urgent" name="urgent" domain="[('priority', '=', '1')]"/>
+                <separator/>
+                <filter string="Withdrawn" name="withdrawn" domain="[('stage', '=', 'withdrawn')]"/>
+                <group>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage'}"/>
+                    <filter string="Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
+                    <filter string="Issue" name="group_issue" context="{'group_by': 'issue_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_jurnal_article" model="ir.actions.act_window">
+        <field name="name">Articles</field>
+        <field name="res_model">jurnal.article</field>
+        <field name="path">journal-articles</field>
+        <field name="view_mode">kanban,list,form,activity</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No articles in production</p>
+            <p>Add an accepted article here, or bring them in from OJS.</p>
+        </field>
+    </record>
+</odoo>

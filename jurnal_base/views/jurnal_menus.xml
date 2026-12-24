@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_jurnal_root" name="Journals" web_icon="jurnal_base,static/description/icon.png" sequence="4" groups="group_jurnal_user"/>
+    <menuitem id="menu_jurnal_article" parent="menu_jurnal_root" action="action_jurnal_article" sequence="10"/>
+    <menuitem id="menu_jurnal_issue" parent="menu_jurnal_root" action="action_jurnal_issue" sequence="20"/>
+    <menuitem id="menu_jurnal_config" name="Configuration" parent="menu_jurnal_root" sequence="90" groups="group_jurnal_manager"/>
+    <menuitem id="menu_jurnal_journal" parent="menu_jurnal_config" action="action_jurnal_journal" sequence="10"/>
+</odoo>

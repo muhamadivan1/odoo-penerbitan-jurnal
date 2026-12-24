@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jurnal_journal_view_kanban" model="ir.ui.view">
+        <field name="model">jurnal.journal</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color" sample="1">
+                <templates>
+                    <t t-name="menu">
+                        <a t-if="widget.editable" role="menuitem" type="open" class="dropdown-item">Settings</a>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card">
+                        <field name="code" class="fw-bold fs-3"/>
+                        <field name="name" class="text-muted"/>
+                        <div class="d-flex align-items-center mt-3">
+                            <button name="action_view_articles" type="object" class="btn btn-primary btn-sm"><field name="active_article_count"/> in production</button>
+                            <field name="editor_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </div>
+                        <div class="small text-muted mt-2" invisible="not next_issue_id">Next: <field name="next_issue_id"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="jurnal_journal_view_list" model="ir.ui.view">
+        <field name="model">jurnal.journal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code" decoration-bf="1"/>
+                <field name="name"/>
+                <field name="issn_online"/>
+                <field name="editor_id" widget="many2one_avatar_user"/>
+                <field name="active_article_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="jurnal_journal_view_form" model="ir.ui.view">
+        <field name="model">jurnal.journal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_articles" type="object" class="oe_stat_button" icon="fa-files-o">
+                            <field name="active_article_count" widget="statinfo" string="In Production"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Name of the journal"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="editor_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group>
+                            <field name="issn_online" placeholder="1234-5679"/>
+                            <field name="issn_print"/>
+                            <field name="doi_prefix" placeholder="10.12345"/>
+                            <field name="start_on_right"/>
+                        </group>
+                    </group>
+                    <notebook/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_jurnal_journal" model="ir.actions.act_window">
+        <field name="name">Journals</field>
+        <field name="res_model">jurnal.journal</field>
+        <field name="path">journals</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first journal</p></field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_journal_user,journal user,model_jurnal_journal,group_jurnal_user,1,0,0,0
+access_journal_manager,journal manager,model_jurnal_journal,group_jurnal_manager,1,1,1,1
+access_issue_user,issue user,model_jurnal_issue,group_jurnal_user,1,0,0,0
+access_issue_manager,issue manager,model_jurnal_issue,group_jurnal_manager,1,1,1,1
+access_article_user,article user,model_jurnal_article,group_jurnal_user,1,1,0,0
+access_article_manager,article manager,model_jurnal_article,group_jurnal_manager,1,1,1,1
+access_article_author_user,article author user,model_jurnal_article_author,group_jurnal_user,1,1,1,0
+access_article_author_manager,article author manager,model_jurnal_article_author,group_jurnal_manager,1,1,1,1

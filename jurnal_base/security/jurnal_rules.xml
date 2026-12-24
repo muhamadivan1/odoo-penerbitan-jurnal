@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_journal_company" model="ir.rule">
+        <field name="name">Journal: multi-company</field>
+        <field name="model_id" ref="model_jurnal_journal"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_issue_company" model="ir.rule">
+        <field name="name">Issue: multi-company</field>
+        <field name="model_id" ref="model_jurnal_issue"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_article_company" model="ir.rule">
+        <field name="name">Article: multi-company</field>
+        <field name="model_id" ref="model_jurnal_article"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_article_author_company" model="ir.rule">
+        <field name="name">Article author: multi-company</field>
+        <field name="model_id" ref="model_jurnal_article_author"/>
+        <field name="domain_force">[('article_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

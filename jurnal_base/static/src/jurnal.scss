@@ -1,0 +1,54 @@
+// Warna tinta jurnal. Dipakai sampul, susunan halaman, dan linimasa. Urutannya sama dengan pemilih warna Odoo.
+$jurnal-inks: #5b6b80, #c8364f, #c96a14, #9a7b00, #1478b8, #8c4a86, #b5533c, #12776f, #2c4a9e, #b81e63, #2b7d3c, #6c4bb0;
+
+:root {
+    --jurnal-board: #dfe5ec; // meja kerja di belakang kertas
+    --jurnal-paper: #ffffff;
+    --jurnal-ink: #17233a;
+    --jurnal-muted: #56647a;
+    --jurnal-rule: #c3ccd8;
+    // Tahap memakai tinta cetak: makin dekat ke terbit, makin pekat
+    --jurnal-accepted: #8795a8;
+    --jurnal-copyedit: #0086b8;
+    --jurnal-layout: #2c4a9e;
+    --jurnal-proof: #c2185b;
+    --jurnal-ready: #1b8354;
+    --jurnal-published: #17233a;
+}
+
+@each $ink in $jurnal-inks {
+    $index: index($jurnal-inks, $ink) - 1;
+    .o_jurnal_ink_#{$index} {
+        --jurnal-tint: #{$ink};
+    }
+}
+
+.o_jurnal_title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.3;
+}
+
+.o_jurnal_cover {
+    width: 92px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 10px 10px 16px;
+    color: #fff;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 5px, transparent 5px) var(--jurnal-tint, #5b6b80);
+    border-radius: 3px 0 0 3px;
+
+    .o_jurnal_cover_code {
+        font-weight: 700;
+        font-size: 1.05rem;
+    }
+    .o_jurnal_cover_no {
+        font-size: 1.7rem;
+        font-weight: 300;
+        line-height: 1;
+    }
+}
