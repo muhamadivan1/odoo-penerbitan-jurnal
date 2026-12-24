@@ -1,0 +1,4 @@
+# Alat pemeriksa kode dan tes browser. Kebutuhan Odoo sendiri dipasang dari requirements.txt milik Odoo.
+pylint-odoo==10.1.0
+ruff==0.17.8
+websocket-client==1.9.2

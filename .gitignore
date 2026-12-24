@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.ruff_cache/
+
+# Rahasia dan data lokal
+.env
+odoo.conf
+filestore/
+*.dump
+
+# Editor
+.idea/
+.vscode/
+.DS_Store
